@@ -45,7 +45,7 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
 .more-tabs-grid .btn{display:flex;align-items:center;justify-content:flex-start;gap:.45rem}
 @media(max-width:640px){
   .nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;overflow:visible;padding:.45rem .7rem calc(.5rem + env(safe-area-inset-bottom));border:0;border-top:1px solid rgba(218,228,240,.9);background:rgba(255,255,255,.94);box-shadow:0 -8px 26px rgba(25,51,78,.09);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-  .nav button{min-width:0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.18rem;padding:.3rem .1rem;border:1px solid transparent;border-radius:15px;background:transparent;color:#738196;font-size:.68rem;line-height:1.2;white-space:nowrap}
+  .nav button{min-width:0;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.18rem;padding:.3rem .1rem;border:1px solid transparent;border-radius:15px;background:transparent;color:#738196;font-size:.72rem;line-height:1.2;white-space:nowrap}
   .nav button .ic{width:1.25rem;height:1.25rem}
   .nav button.on{background:#eaf1f9;color:#173b5e;border-color:#e1eaf4}
 }
@@ -349,9 +349,9 @@ h3.sec{font-size:12pt;color:#0d3b66;margin:10px 0 4px;border-bottom:1.5px solid 
   .card{padding:.9rem;margin-bottom:.75rem;border-radius:17px}
   .row>.f{flex-basis:100%}
   .btns .btn{flex:1 1 auto}
-  .btn{min-height:46px;border-radius:13px}
+  .btn{min-height:48px;border-radius:13px}
   .btn.sm{min-height:40px}
-  input.in,select.in,textarea.in{min-height:46px;border-radius:12px;background:#fff}
+  input.in,select.in,textarea.in{min-height:48px;border-radius:12px;background:#fff}
   input.g{width:52px;min-height:42px;border-radius:9px}
   table.t td.nm{min-width:110px;font-size:.8rem}
   .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
@@ -391,6 +391,11 @@ h3.sec{font-size:12pt;color:#0d3b66;margin:10px 0 4px;border-bottom:1.5px solid 
   .modal-f{padding-bottom:.8rem}
   #toast{bottom:calc(76px + env(safe-area-inset-bottom))}
   .rc-main button{font-size:1.35rem;min-height:84px}
+  .paper-page-label{width:100%}
+  .paper-canvas,.paper-canvas.landscape{width:100%}
+  .paper-tools-row{align-items:stretch}
+  .paper-tools-row .in{flex:1 1 100px;max-width:none}
+  .paper-add-tools .btn{flex:1 1 42%}
 }
 @media(min-width:900px){
   .wrap{max-width:1120px}
@@ -469,6 +474,168 @@ h3.sec{font-size:12pt;color:#0d3b66;margin:10px 0 4px;border-bottom:1.5px solid 
   .stat b{font-size:1.16rem}
   .stat span{font-size:.67rem}
 }
+@media screen{
+  :root{
+    --heading:#173b5e;--surface-soft:#f3f7fc;--field:#fbfcfe;--button-bg:#e8eef5;
+    --hero-start:#edf4fc;--hero-end:#e7f0fa;--accent-button:#476f9d;
+  }
+  body[data-theme="emerald"]{
+    --pri:#145447;--pri2:#237564;--sec:#2e806e;--acc:#629b88;--acc2:#9cc8b6;
+    --bg:#f2f8f5;--line:#dcebe3;--heading:#145447;--surface-soft:#edf7f1;
+    --hero-start:#e5f5ec;--hero-end:#d8eee4;--accent-button:#36765e;
+  }
+  body[data-theme="night"]{
+    --pri:#244e73;--pri2:#366585;--sec:#83b8e4;--acc:#81a9ce;--acc2:#a5c5df;
+    --ok:#26765b;--bad:#a94351;--bg:#0d1928;--card:#17283b;--text:#e6eef7;
+    --muted:#adbed0;--line:#354a60;--heading:#e1efff;--surface-soft:#1d3249;
+    --field:#102133;--button-bg:#2a4057;--hero-start:#19354b;--hero-end:#203c51;
+    --accent-button:#356b91;
+  }
+  body{transition:background-color .2s ease,color .2s ease}
+  .top{background:linear-gradient(120deg,var(--pri),var(--pri2))}
+  .top-copy{flex:1;min-width:0}
+  .top h1{max-width:100%}
+  .appearance-trigger{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;flex:0 0 auto;min-height:42px;padding:.45rem .7rem;border:1px solid rgba(255,255,255,.25);border-radius:13px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:.78rem;cursor:pointer}
+  .appearance-trigger .ic{width:1.15rem;height:1.15rem}
+  .nav{background:var(--card);border-color:var(--line)}
+  .nav button{background:var(--surface-soft);color:var(--text);transition:background-color .18s ease,transform .18s ease,color .18s ease}
+  .nav button.on{background:var(--surface-soft);color:var(--heading);border-color:var(--line);box-shadow:inset 0 -3px 0 var(--sec)}
+  .card{border-color:var(--line)}
+  .card h2,.card h3{color:var(--heading)}
+  .f label{color:var(--muted)}
+  input.in,select.in,textarea.in{background:var(--field);border-color:var(--line);color:var(--text)}
+  .in:focus{background:var(--field)}
+  .btn{background:var(--button-bg);transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease}
+  .btn.y,.btn.b{background:var(--accent-button);color:#fff}
+  .btn:focus-visible,.nav button:focus-visible,.appearance-trigger:focus-visible,.theme-choice:focus-visible{outline:3px solid var(--sec);outline-offset:3px}
+  .modal{background:var(--card)}
+  .modal-h{color:var(--heading)}
+  .x{background:var(--button-bg);color:var(--text)}
+  .welcome-card{background:linear-gradient(115deg,var(--hero-start),var(--hero-end));border-color:var(--line)}
+  .welcome-card h2,.home-section-heading h2{color:var(--heading)}
+  .welcome-card p,.home-section-heading p,.home-action small{color:var(--muted)}
+  .stat,.home-action,.step-count,.student-mobile-card,.student-tool-card,.cls-card{background:var(--card);border-color:var(--line);color:var(--text)}
+  .stat b,.home-action strong,.cls-card b{color:var(--heading)}
+  .stat .metric-icon,.action-icon,.welcome-mark{background:var(--surface-soft);border-color:var(--line);color:var(--sec)}
+  .tw{background:var(--card);border-color:var(--line)}
+  .theme-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.75rem 0 1rem}
+  .theme-choice{display:grid;gap:.45rem;justify-items:start;min-width:0;padding:.75rem;border:1.5px solid var(--line);border-radius:15px;background:var(--card);color:var(--text);text-align:start;font-weight:800;cursor:pointer}
+  .theme-choice[aria-pressed="true"]{border-color:var(--sec);box-shadow:0 0 0 3px rgba(71,120,184,.14)}
+  .theme-swatch{display:flex;gap:.2rem;width:100%;height:34px;padding:4px;border-radius:9px}
+  .theme-swatch i{flex:1;border-radius:5px;background:rgba(255,255,255,.75)}
+  .theme-swatch.ocean{background:#24567d}.theme-swatch.emerald{background:#237564}.theme-swatch.night{background:#12283d}
+  .appearance-sound{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.8rem;border:1px solid var(--line);border-radius:14px;background:var(--surface-soft)}
+  .appearance-sound small{display:block;color:var(--muted)}
+  .appearance-sound input{width:20px;height:20px;accent-color:var(--sec)}
+  .view-enter{animation:view-enter .2s ease both}
+  @keyframes view-enter{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+  .exam-studio-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1.1rem;border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,var(--hero-start),var(--hero-end));margin-bottom:.8rem}
+  .exam-studio-head h2{color:var(--heading);font-size:1.2rem}
+  .exam-studio-head p{color:var(--muted);font-size:.83rem}
+  .exam-summary{display:flex;gap:.45rem;flex-wrap:wrap;margin:.8rem 0}
+  .exam-summary span{padding:.35rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--surface-soft);color:var(--heading);font-size:.8rem;font-weight:800}
+  .exam-question{padding:1rem;margin:.8rem 0;border:1px solid var(--line);border-radius:17px;background:var(--card)}
+  .exam-question-head{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-bottom:.75rem}
+  .exam-question-number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:var(--surface-soft);color:var(--heading);font-weight:900}
+  .exam-question-title{flex:1;min-width:140px;color:var(--heading)}
+  .exam-question-title small{display:block;color:var(--muted);font-weight:400}
+  .exam-question-controls{display:flex;gap:.35rem;flex-wrap:wrap}
+  .exam-question-controls .btn{min-width:38px}
+  .exam-branches{display:grid;gap:.55rem;margin:.7rem 0}
+  .exam-branch{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:start;gap:.45rem}
+  .exam-branch-label{display:grid;place-items:center;width:32px;height:42px;border-radius:10px;background:var(--surface-soft);color:var(--heading);font-weight:900}
+  .exam-branch textarea.in{min-height:56px}
+  .exam-note{margin-top:.35rem;color:var(--muted);font-size:.78rem}
+  .exam-actions{padding-top:.8rem;border-top:1px solid var(--line)}
+  .exam-library-item{border-right-color:var(--sec)}
+  .exam-mode-switch{display:flex;gap:.45rem;flex-wrap:wrap;margin:.6rem 0}
+  .paper-editor{display:grid;gap:.7rem;margin-top:.75rem}
+  .paper-help{margin:0;padding:.7rem .8rem;border:1px solid var(--line);border-radius:13px;background:var(--surface-soft);color:var(--muted);font-size:.83rem}
+  .paper-tools{display:grid;gap:.55rem;padding:.7rem;border:1px solid var(--line);border-radius:16px;background:var(--surface-soft)}
+  .paper-tools-row{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+  .paper-tools-row .btn{min-height:42px}
+  .paper-tools-row .in{min-width:100px;max-width:180px;min-height:42px}
+  .paper-add-tools{padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+  .paper-pages{display:grid;gap:1rem;justify-items:center;padding:.7rem;border:1px solid var(--line);border-radius:18px;background:var(--surface-soft)}
+  .paper-page-card{display:grid;justify-items:center;gap:.35rem;width:100%}
+  .paper-page-label{display:flex;align-items:center;justify-content:space-between;gap:.5rem;width:min(100%,210mm);color:var(--muted);font-size:.82rem;font-weight:800}
+  .paper-canvas{position:relative;width:min(100%,210mm);aspect-ratio:210/297;overflow:hidden;border:1px solid #d5deea;border-radius:3px;background:#fff;box-shadow:0 10px 28px rgba(27,48,72,.14);direction:rtl}
+  .paper-canvas.landscape{width:min(100%,297mm);aspect-ratio:297/210}
+  .paper-empty{position:absolute;inset:42% 8% auto;color:#8794a5;text-align:center;pointer-events:none}
+  .paper-empty b{display:block;margin-bottom:.3rem;color:#596b80;font-size:1.05rem}
+  .paper-block{position:absolute;z-index:1;min-width:0;padding:2px;border:1px solid transparent;border-radius:5px}
+  .paper-block.selected{z-index:3;border:1px dashed #4778b8;background:rgba(234,241,249,.42)}
+  .paper-block textarea{display:block;width:100%;min-height:30px;margin:0;padding:2px;border:0;outline:0;resize:none;overflow:hidden;background:transparent;color:inherit;font:inherit;line-height:1.5;white-space:pre-wrap}
+  .paper-block-grip{position:absolute;top:-12px;left:-12px;z-index:4;display:grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid #bdd0e5;border-radius:9px;background:#fff;color:#24567d;box-shadow:0 2px 6px rgba(23,59,94,.12);cursor:move;touch-action:none}
+  .paper-block-grip .ic{width:16px;height:16px}
+  .paper-block.rule{height:14px}
+  .paper-block.rule::after{position:absolute;right:2px;left:2px;top:50%;content:'';border-top:1px solid #53677d}
+  .paper-overflow{padding:.65rem .8rem;border:1px solid #f0c77b;border-radius:12px;background:#fff7e6;color:#815500;font-size:.84rem}
+  .paper-print-page{position:relative;box-sizing:border-box;width:180mm;height:260mm;overflow:hidden;background:#fff;color:#17212d;direction:rtl;font-family:Arial,Tahoma,sans-serif}
+  .paper-print-page.landscape{width:260mm;height:180mm}
+  .paper-print-page.has-border{border:1px solid #34445a}
+  .paper-print-block{position:absolute;box-sizing:border-box;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;direction:rtl}
+  .paper-print-rule{height:0;border-top:1px solid currentColor}
+  .paper-answer-title{margin:0 0 5mm;font-size:18pt;font-weight:800;text-align:center;color:#173b5e}
+  .paper-answer-item{margin:0 0 4mm;white-space:pre-wrap;line-height:1.5}
+  .card{transition:border-color .18s ease,box-shadow .18s ease}
+  @media(hover:hover){.card:hover{box-shadow:0 7px 22px rgba(23,59,94,.075)}}
+  body[data-theme="night"] .paper-tools,body[data-theme="night"] .paper-pages{background:var(--surface-soft);border-color:var(--line)}
+  body[data-theme="night"] .paper-help{background:var(--surface-soft);border-color:var(--line)}
+  .entry-help{display:flex;align-items:flex-start;gap:.55rem;margin:.5rem 0;padding:.65rem .75rem;border:1px solid var(--line);border-radius:12px;background:var(--surface-soft);color:var(--muted);font-size:.82rem}
+  .entry-help .ic{margin-top:.15rem;color:var(--sec)}
+  .entry-help b{color:var(--heading)}
+  .entry-optional{margin-top:.65rem;padding-top:.45rem;border-top:1px solid var(--line)}
+  .entry-optional summary{cursor:pointer;color:var(--muted);font-size:.82rem;font-weight:700}
+  .entry-status{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-top:.4rem;color:var(--muted);font-size:.8rem}
+  .entry-status strong{color:var(--heading)}
+  .exam-branches-editor{margin-top:.7rem;padding:.7rem;border:1px dashed var(--line);border-radius:13px;background:var(--surface-soft)}
+  .exam-branch-remove{flex:0 0 auto;min-width:40px;padding-inline:.5rem}
+  .exam-branch-print{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:.45rem;align-items:start;margin:.35rem 0;padding-inline-start:1rem}
+  .exam-branch-print strong{color:#0d3b66}
+  .exam-branch-print .qm{margin-inline-start:.35rem}
+  .exam-branch-print .ans{grid-column:2/-1}
+  .exam-q .qx{white-space:pre-wrap}
+  .pv-bar .t{flex:1 1 100%;order:-1;margin:0;font-size:.9rem}
+  .pv-bar .pv-primary{box-shadow:0 0 0 2px rgba(255,255,255,.4)}
+  .entry-help,.exam-summary span,.exam-branch-label,.exam-question-number,.theme-choice{transition:background-color .18s ease,border-color .18s ease,color .18s ease}
+  .in:focus-visible,input.g:focus-visible,.seg button:focus-visible{outline:3px solid var(--sec);outline-offset:2px}
+  input.g[data-ri][data-ci]{min-width:56px}
+  .exam-branch-print{page-break-inside:avoid;break-inside:avoid}
+  body[data-theme="night"] .nav{background:rgba(23,40,59,.96)}
+  body[data-theme="night"] .nav button.on{background:#27435e;color:#eef6ff}
+  body[data-theme="night"] .li,body[data-theme="night"] .band-box,body[data-theme="night"] .grp-box,
+  body[data-theme="night"] .student-tool-card,body[data-theme="night"] .student-mobile-card{background:var(--surface-soft);border-color:var(--line)}
+  body[data-theme="night"] .home-action strong,body[data-theme="night"] .student-mobile-name strong,
+  body[data-theme="night"] .student-mobile-meta b{color:var(--heading)}
+  body[data-theme="night"] .welcome-kicker,body[data-theme="night"] .stat span,
+  body[data-theme="night"] .student-mobile-name small,body[data-theme="night"] .student-mobile-meta,
+  body[data-theme="night"] .workflow-details summary{color:var(--muted)}
+  body[data-theme="night"] .student-avatar,body[data-theme="night"] .steps .n{background:#2b4660;color:#d6e9fa}
+  body[data-theme="night"] table.t tbody td,body[data-theme="night"] table.t td.nm{background:#17283b;color:var(--text);border-color:var(--line)}
+  body[data-theme="night"] table.t tbody tr:nth-child(even) td{background:#1d3249}
+  body[data-theme="night"] table.t td.sub{color:#6b4d00}
+  body[data-theme="night"] table.t td.tot{color:#1b5e20}
+  body[data-theme="night"] .seg button.on{background:#356b91;border-color:#356b91;color:#fff}
+  @media(hover:hover){.btn:not(:disabled):hover,.home-action:hover,.theme-choice:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(20,51,80,.12)}}
+  @media(max-width:640px){
+    .nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:.1rem;padding-inline:.3rem}
+    .nav button{font-size:.72rem;background:transparent}
+    .nav button.on{box-shadow:inset 0 -3px 0 var(--sec)}
+    .appearance-trigger{min-width:40px;padding:.4rem}
+    .appearance-trigger span{display:none}
+    .theme-grid{gap:.4rem}
+    .theme-choice{padding:.55rem;font-size:.8rem}
+    .exam-question{padding:.8rem}
+    .exam-question-controls{width:100%;justify-content:flex-end}
+    .exam-branch{grid-template-columns:28px minmax(0,1fr) auto;gap:.3rem}
+    .exam-branch-label{width:28px}
+    .pv-bar{gap:.3rem}
+    .pv-bar .btn{font-size:.75rem;min-height:39px;padding:.4rem .55rem}
+  }
+  @media(max-width:390px){.nav button{font-size:.64rem}.nav button .ic{width:1.1rem;height:1.1rem}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+}
 </style>
 <style id="pageSize"></style>
 </head>
@@ -476,6 +643,7 @@ h3.sec{font-size:12pt;color:#0d3b66;margin:10px 0 4px;border-bottom:1.5px solid 
 <header class="top"><div class="top-content">
   <span class="top-mark" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5.5c3-.9 6-.4 8 1.4 2-1.8 5-2.3 8-1.4v14c-3-.9-6-.4-8 1.4-2-1.8-5-2.3-8-1.4z"/><path d="M12 7v14"/></svg></span>
   <div class="top-copy"><div class="top-brand">دَرَجاتي · إدارة مدرسية</div><h1 id="hSchool">نظام إدارة المدرسة</h1><div class="sub" id="hYear"></div></div>
+  <button class="appearance-trigger" type="button" onclick="openAppearance()" aria-label="المظهر والأصوات" title="المظهر والأصوات"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>المظهر</span></button>
 </div></header>
 <nav class="nav" id="nav" aria-label="التنقل الرئيسي"></nav>
 <main class="wrap" id="view"><div class="card">جاري التحميل...</div></main>
@@ -564,6 +732,76 @@ function opts(list, value) {
   return list.map(o => { const [v, l] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(v)}"${String(v) === String(value) ? ' selected' : ''}>${esc(l)}</option>`; }).join('');
 }
 
+// تفضيلات الواجهة منفصلة عن قاعدة بيانات المدرسة والنسخ الاحتياطية
+const APPEARANCE_KEY = 'drajati-ui-preferences-v1';
+const APPEARANCE_THEMES = { ocean: 'البحري', emerald: 'الزمردي', night: 'الليلي' };
+let appearance = { theme: 'ocean', sound: false }, appearanceLoadError = false, audioContext = null, soundWarning = false;
+function applyAppearance() {
+  document.body.dataset.theme = appearance.theme;
+  document.documentElement.style.colorScheme = appearance.theme === 'night' ? 'dark' : 'light';
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', appearance.theme === 'emerald' ? '#145447' : appearance.theme === 'night' ? '#0d1928' : '#173b5e');
+}
+function loadAppearance() {
+  try {
+    const raw = localStorage.getItem(APPEARANCE_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      if (!saved || typeof saved !== 'object' || !Object.prototype.hasOwnProperty.call(APPEARANCE_THEMES, saved.theme) || typeof saved.sound !== 'boolean') throw new Error('تفضيلات المظهر غير صالحة');
+      appearance = { theme: saved.theme, sound: saved.sound };
+    }
+  } catch (e) {
+    appearanceLoadError = true;
+    console.warn('تعذّرت قراءة تفضيلات الواجهة', e);
+  }
+  applyAppearance();
+}
+function saveAppearance() {
+  try {
+    localStorage.setItem(APPEARANCE_KEY, JSON.stringify(appearance));
+  } catch (e) {
+    console.error('تعذّر حفظ تفضيلات الواجهة', e);
+    toast('تعذّر حفظ تفضيلات المظهر؛ ستبقى للجلسة الحالية فقط', 'bad');
+  }
+}
+function openAppearance() {
+  const choices = Object.entries(APPEARANCE_THEMES).map(([id, label]) => `<button class="theme-choice" type="button" aria-pressed="${appearance.theme === id}" onclick="setAppearanceTheme('${id}')"><span class="theme-swatch ${id}" aria-hidden="true"><i></i><i></i><i></i></span>${label}</button>`).join('');
+  openModal('المظهر والأصوات', `<p class="muted">اختر المظهر المناسب لك؛ تبقى بيانات المدرسة ونسخها الاحتياطية كما هي.</p>
+    <div class="theme-grid">${choices}</div>
+    <label class="appearance-sound"><span><b>أصوات الواجهة</b><small>نغمة هادئة عند الضغط على الأزرار</small></span><input type="checkbox" ${appearance.sound ? 'checked' : ''} onchange="setAppearanceSound(this.checked)"></label>
+    <p class="exam-note">تُحفظ هذه الخيارات على هذا الجهاز فقط، ويمكن تغييرها في أي وقت.</p>`);
+}
+function setAppearanceTheme(theme) {
+  if (!Object.prototype.hasOwnProperty.call(APPEARANCE_THEMES, theme)) return toast('المظهر غير متاح', 'bad');
+  appearance.theme = theme; applyAppearance(); saveAppearance(); openAppearance();
+}
+function setAppearanceSound(enabled) {
+  if (enabled && !(window.AudioContext || window.webkitAudioContext)) {
+    toast('الأصوات غير مدعومة على هذا الجهاز', 'bad'); openAppearance(); return;
+  }
+  appearance.sound = enabled; saveAppearance(); openAppearance();
+}
+function reportSoundError(e) {
+  console.warn('تعذّر تشغيل صوت الواجهة', e);
+  if (!soundWarning) { soundWarning = true; toast('تعذّر تشغيل صوت الواجهة على هذا الجهاز', 'bad'); }
+}
+function playInterfaceSound() {
+  if (!appearance.sound) return;
+  try {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) throw new Error('الصوت غير مدعوم');
+    if (!audioContext) audioContext = new Audio();
+    if (audioContext.state === 'suspended') audioContext.resume().catch(reportSoundError);
+    const oscillator = audioContext.createOscillator(), gain = audioContext.createGain(), now = audioContext.currentTime;
+    oscillator.type = 'sine'; oscillator.frequency.value = 620;
+    gain.gain.setValueAtTime(.025, now); gain.gain.exponentialRampToValueAtTime(.001, now + .055);
+    oscillator.connect(gain); gain.connect(audioContext.destination); oscillator.start(now); oscillator.stop(now + .055);
+  } catch (e) { reportSoundError(e); }
+}
+document.addEventListener('click', event => {
+  const button = event.target instanceof Element ? event.target.closest('button') : null;
+  if (button && !button.disabled) playInterfaceSound();
+});
+
 // ============ قاعدة البيانات ============
 const DB_NAME = 'GranadaSchoolDB';
 let db = null;
@@ -606,7 +844,7 @@ function txAll(stores, mode, fn) {
 // ============ الحالة ============
 const S = { settings: null, classes: [], subjects: [], students: [], grades: new Map(), exams: [], timetable: null, seating: null, absence: null, att: new Map() };
 const UI = { tab: 'home', stuClass: '', stuSearch: '', studentToolsOpen: false, mSubj: '', mClass: '', mMonth: '', dir: 'h', ySubj: '', yClass: '',
-  planClass: '', ttView: 'class', ttSel: '', ttPick: null, exam: null, schemeDraft: null, schemeSubj: null,
+  planClass: '', ttView: 'class', ttSel: '', ttPick: null, exam: null, paperPage: 0, paperBlock: -1, paperDrag: null, schemeDraft: null, schemeSubj: null,
   aView: 'day', aClass: '', aDate: '', aMonth: '', aStu: '', aFrom: '', aTo: '', aRepDate: '', aRepCls: '', aPCls: '', aPFrom: '', aPTo: '', aPMin: 0,
   eView: 'month', eClass: '', eMonth: '', eSubj: '', eSort: 'rank', eStu: '' };
 document.addEventListener('toggle', event => {
@@ -713,13 +951,13 @@ window.addEventListener('beforeunload', e => { if (UI.exam) { e.preventDefault()
 ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
 
 // ============ التنقل ============
-const TABS = [['home', 'الرئيسية', 'home'], ['students', 'الطلاب', 'users'], ['monthly', 'الدرجات الشهرية', 'edit'], ['yearly', 'السجل السنوي', 'book'], ['absence', 'الغيابات', 'cal'], ['eval', 'التقييم والأوائل', 'star'],
-  ['exams', 'دفاتر الأسئلة', 'help'], ['timetable', 'الجدول الأسبوعي', 'grid'], ['seating', 'توزيع القاعات', 'seat'], ['settings', 'الإعدادات', 'gear']];
-const PRIMARY_TAB_IDS = new Set(['home', 'students', 'monthly']);
+const TABS = [['home', 'الرئيسية', 'home'], ['students', 'الطلاب', 'users'], ['monthly', 'الدرجات الشهرية', 'edit'], ['absence', 'الغيابات', 'cal'],
+  ['exams', 'دفاتر الأسئلة', 'help'], ['yearly', 'السجل السنوي', 'book'], ['eval', 'التقييم والأوائل', 'star'], ['timetable', 'الجدول الأسبوعي', 'grid'], ['seating', 'توزيع القاعات', 'seat'], ['settings', 'الإعدادات', 'gear']];
+const PRIMARY_TAB_IDS = new Set(['home', 'students', 'monthly', 'absence', 'exams']);
 function renderNav() {
   const primary = TABS.filter(([id]) => PRIMARY_TAB_IDS.has(id));
   const moreIsActive = !PRIMARY_TAB_IDS.has(UI.tab);
-  $('nav').innerHTML = `${primary.map(([id, label, icon]) => `<button class="${UI.tab === id ? 'on' : ''}" onclick="go('${id}')" aria-current="${UI.tab === id ? 'page' : 'false'}">${ic(icon)}<span>${id === 'monthly' ? 'الدرجات' : label}</span></button>`).join('')}
+  $('nav').innerHTML = `${primary.map(([id, label, icon]) => `<button class="${UI.tab === id ? 'on' : ''}" onclick="go('${id}')" aria-current="${UI.tab === id ? 'page' : 'false'}">${ic(icon)}<span>${id === 'monthly' ? 'الدرجات' : id === 'exams' ? 'الأسئلة' : label}</span></button>`).join('')}
     <button class="${moreIsActive ? 'on' : ''}" onclick="openMoreTabs()" aria-haspopup="dialog" aria-current="${moreIsActive ? 'page' : 'false'}">${ic('more')}<span>المزيد</span></button>`;
 }
 function openMoreTabs() {
@@ -731,13 +969,14 @@ function go(tab) {
   // دفتر الأسئلة المفتوح = تعديلات غير محفوظة؛ نمنع مغادرته بالخطأ
   if (UI.exam && tab !== 'exams') { if (!confirm('يوجد دفتر أسئلة مفتوح فيه تعديلات غير محفوظة. هل تريد المغادرة دون حفظه؟')) return; UI.exam = null; }
   flushSaves(); UI.tab = tab; renderNav(); render();
-  const v = $('view'); if (v) v.scrollTop = 0;
+  const v = $('view'); if (v) { v.scrollTop = 0; v.classList.remove('view-enter'); void v.offsetWidth; v.classList.add('view-enter'); }
 }
 function render() {
   const st = S.settings;
   $('hSchool').textContent = st.school; $('hYear').textContent = 'العام الدراسي ' + st.year;
   const fn = { home: rHome, students: rStudents, monthly: rMonthly, yearly: rYearly, exams: rExams, timetable: rTimetable, seating: rSeating, absence: rAbsence, eval: rEval, settings: rSettings }[UI.tab];
   $('view').innerHTML = fn();
+  if (UI.tab === 'exams' && UI.exam && UI.exam.editorMode === 'document') { paperUpdateToolbar(); paperUpdateWarnings(); }
   const after = { monthly: afterMonthly, yearly: afterYearly }[UI.tab]; if (after) after();
   fixStickyHeads();
 }
@@ -754,7 +993,7 @@ function openModal(title, body, foot) {
   $('mTitle').textContent = title; $('mBody').innerHTML = body; $('mFoot').innerHTML = foot || '<button class="btn" onclick="closeModal()">إغلاق</button>';
   $('modal').classList.remove('hidden');
 }
-function closeModal() { $('modal').classList.add('hidden'); }
+function closeModal() { pendingGradePaste = null; $('modal').classList.add('hidden'); }
 
 // ======================================================================
 //  الرئيسية
@@ -830,15 +1069,20 @@ function rStudents() {
     <div class="student-tool-grid">
       <section class="student-tool-card"><h2>إضافة طالب</h2>
         <div class="row">
-          <div class="f" style="flex:2 1 220px"><label>الاسم الكامل</label><input class="in" id="stName" placeholder="اسم الطالب/ة" onkeydown="if(event.key==='Enter')addStudent()"></div>
+          <div class="f" style="flex:2 1 220px"><label for="stName">الاسم الكامل</label><input class="in" id="stName" placeholder="اكتب الاسم ثم اضغط Enter" autocomplete="name" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();addStudent()}"></div>
           <div class="f"><label>الصف</label><select class="in" id="stCls">${opts(S.classes, addCls)}</select></div>
-          <div class="f"><label>رقم القيد (اختياري)</label><input class="in" id="stNum" inputmode="numeric"></div>
-          <div class="f"><label>هاتف ولي الأمر (اختياري)</label><input class="in" id="stPhone" inputmode="tel" dir="ltr"></div>
-          <div><button class="btn g" onclick="addStudent()">${ic('plus')} إضافة</button></div>
+          <div><button class="btn g" onclick="addStudent()">${ic('plus')} إضافة الطالب</button></div>
         </div>
-        <details style="margin-top:.8rem"><summary style="cursor:pointer;font-weight:700;color:var(--pri)">إضافة قائمة أسماء دفعة واحدة (اسم في كل سطر)</summary>
+        <details class="entry-optional">
+          <summary>بيانات اختيارية ورقم القيد</summary>
+          <div class="row" style="margin-top:.55rem">
+            <div class="f"><label for="stNum">رقم القيد (اختياري)</label><input class="in" id="stNum" inputmode="numeric" placeholder="يُرقّم تلقائيًا عند تركه فارغًا"></div>
+            <div class="f"><label for="stPhone">هاتف ولي الأمر (اختياري)</label><input class="in" id="stPhone" inputmode="tel" dir="ltr" autocomplete="tel"></div>
+          </div>
+        </details>
+        <details class="entry-optional"><summary>إضافة أسماء كثيرة مرة واحدة</summary>
           <div class="row" style="margin-top:.5rem">
-            <div class="f" style="flex:3 1 260px"><textarea class="in" id="bulkNames" placeholder="فاطمة علي حسين&#10;زينب محمد جاسم&#10;..."></textarea></div>
+            <div class="f" style="flex:3 1 260px"><label for="bulkNames">انسخ الأسماء والصقها هنا — اسم في كل سطر</label><textarea class="in" id="bulkNames" placeholder="فاطمة علي حسين&#10;زينب محمد جاسم&#10;..."></textarea><small class="exam-note">يمكنك نسخ عمود الأسماء من Excel؛ تُتخطى الأسماء المكررة.</small></div>
             <div class="f"><label>إلى الصف</label><select class="in" id="bulkCls">${opts(S.classes, addCls)}</select>
               <button class="btn g" style="margin-top:.5rem;width:100%" onclick="addBulk()">${ic('plus')} إضافة القائمة</button></div>
           </div>
@@ -881,22 +1125,29 @@ async function addStudent() {
   if (!name) return toast('اكتب اسم الطالب', 'bad');
   if (S.students.some(s => s.cls === cls && s.name === name)) return toast('هذا الاسم موجود مسبقاً في الصف نفسه', 'bad');
   const st = { id: uid(), name, cls, num: $('stNum').value.trim() || String(nextNum(cls)), phone: $('stPhone').value.trim() };
-  S.students.push(st); await dbPut('students', st);
+  try { await dbPut('students', st); }
+  catch (error) { console.error('تعذّرت إضافة الطالب', error); return toast('تعذّرت إضافة الطالب — لم تُحفظ بياناته', 'bad'); }
+  S.students.push(st);
   UI.stuClass = cls; render(); setTimeout(() => $('stName') && $('stName').focus(), 50);
   toast('تمت إضافة ' + name);
 }
 async function addBulk() {
   const cls = $('bulkCls').value;
-  const names = $('bulkNames').value.split(/\n/).map(x => x.trim().replace(/^\d+[\s.\-)]+/, '').replace(/\s+/g, ' ')).filter(Boolean);
+  const names = $('bulkNames').value.split(/\r?\n/).map(x => x.split('\t')[0].trim().replace(/^\d+[\s.\-)]+/, '').replace(/\s+/g, ' ')).filter(Boolean);
+  if (!names.length) return toast('الصق اسمًا واحدًا على الأقل', 'bad');
   const added = [];
+  let skipped = 0;
   names.forEach(name => {
-    if (S.students.some(s => s.cls === cls && s.name === name) || added.some(a => a.name === name)) return;
-    const st = { id: uid(), name, cls, num: '' }; added.push(st); S.students.push(st);
+    if (S.students.some(s => s.cls === cls && s.name === name) || added.some(a => a.name === name)) { skipped++; return; }
+    const st = { id: uid(), name, cls, num: '' }; added.push(st);
   });
-  let n = Math.max(0, ...S.students.filter(s => s.cls === cls && !added.includes(s)).map(s => parseInt(s.num) || 0));
+  if (!added.length) return toast(`لم تُضف أسماء جديدة — تم تخطي ${skipped} اسمًا مكررًا`, 'bad');
+  let n = Math.max(0, ...S.students.filter(s => s.cls === cls).map(s => parseInt(s.num) || 0));
   added.forEach(st => st.num = String(++n));
-  await dbPutMany('students', added);
-  UI.stuClass = cls; render(); toast(`تمت إضافة ${added.length} طالب`);
+  try { await dbPutMany('students', added); }
+  catch (error) { console.error('تعذّر حفظ قائمة الطلاب', error); return toast('تعذّر حفظ قائمة الطلاب — لم تُضف إلى السجل', 'bad'); }
+  S.students.push(...added);
+  UI.stuClass = cls; render(); toast(`أُضيف ${added.length} طالب${skipped ? ` • تم تخطي ${skipped} مكرر` : ''}`);
 }
 function editStudent(id) {
   const s = S.students.find(x => x.id === id); if (!s) return;
@@ -966,7 +1217,10 @@ function studentsListHTML() {
     ${pg.items.map((s, i) => `<tr><td>${pg.start + i + 1}</td><td class="nm">${esc(s.name)}</td><td>${esc(s.cls)}</td><td>${esc(s.num || '')}</td><td dir="ltr">${esc(s.phone || '')}</td></tr>`).join('')}</tbody></table>`), 'portrait');
 }
 function printStudents() { const h = studentsListHTML(); if (!h) return toast('لا يوجد طلاب', 'bad'); showPrint('قائمة الطلاب', h, { portrait: true, xlsxName: 'قائمة_الطلاب' }); }
-function exportStudents() { saveFile(xlsxFromHTML([{ name: 'الطلاب', html: studentsListHTML(), landscape: false }]), 'قائمة_الطلاب.xlsx'); }
+function exportStudents() {
+  if (!S.students.length) return toast('لا يوجد طلاب للتصدير', 'bad');
+  printStudents();
+}
 
 // ======================================================================
 //  الدرجات الشهرية
@@ -992,18 +1246,19 @@ function rMonthly() {
       <div class="f"><label>المادة</label><select class="in" onchange="UI.mSubj=this.value;render()">${opts(S.subjects.map(s => [s.id, s.name]), UI.mSubj)}</select></div>
       <div class="f"><label>الصف</label><select class="in" onchange="UI.mClass=this.value;render()">${opts(S.classes, UI.mClass)}</select></div>
       <div class="f"><label>الشهر</label><select class="in" onchange="UI.mMonth=this.value;render()">${opts(months, UI.mMonth)}</select></div>
-      <div class="f"><label>اتجاه الانتقال بزر Enter</label><select class="in" onchange="UI.dir=this.value">${opts([['h', 'أفقي (طالب بطالب)'], ['v', 'عمودي (مادة بمادة)']], UI.dir)}</select></div>
+      <div class="f"><label>اتجاه الانتقال بزر Enter</label><select class="in" onchange="UI.dir=this.value">${opts([['h', 'حسب ترتيب الجدول'], ['v', 'داخل العمود نفسه']], UI.dir)}</select></div>
     </div>
     <div class="btns">
       <button class="btn p" onclick="printMonthly(false)">${ic('print')} طباعة الكشف</button>
       <button class="btn" onclick="printMonthly(true)">${ic('print')} استمارة فارغة للكتابة اليدوية</button>
       <button class="btn g" onclick="exportMonthly()">${ic('xls')} Excel</button>
     </div>
-    <div class="hint">اكتب الدرجة (تقبل الكسور مثل 4.5 والأرقام العربية)، والمجاميع تُحسب فوراً، <b>والحفظ تلقائي</b> — لا حاجة لزر حفظ. المجموع الشهري يُنقل تلقائياً إلى السجل السنوي.</div>
+    <div class="entry-help">${ic('help')}<span><b>إدخال سريع:</b> اكتب الدرجة ثم اضغط Enter للانتقال. يمكنك لصق درجات من Excel مباشرةً؛ تظهر معاينة قبل استبدال أي درجة موجودة. يقبل النظام الأرقام العربية والكسور، ويحسب المجاميع ويحفظها تلقائيًا.</span></div>
+    <div class="btns" style="margin:.45rem 0"><button class="btn p" onclick="focusFirstGrade()">${ic('edit')} ابدأ إدخال الدرجات</button></div>
     <div class="savebar" id="saveBar"></div>
   </div>
   <div class="card">${studs.length ? `<div class="tw">${monthlyTableHTML(subj, studs, UI.mMonth, 'edit')}</div>
-    <div class="legend"><span><i style="background:var(--sub)"></i>مجموع القسم</span><span><i style="background:var(--tot)"></i>${absCfgFor(subj) ? `الدرجة من 100 = (الامتحان + الغياب) ÷ ${totalMax(subj)} × 100</span><span><i style="background:#eef6ff"></i>الغياب يُحسب تلقائياً من تبويب الغيابات` : `المجموع الكلي (${schemeMax(subj.scheme)})`}</span><span id="mStats"></span></div>`
+    <div class="legend"><span><i style="background:var(--sub)"></i>مجموع القسم</span><span><i style="background:var(--tot)"></i>${absCfgFor(subj) ? `الدرجة من 100 = (الامتحان + الغياب) ÷ ${totalMax(subj)} × 100</span><span><i style="background:#eef6ff"></i>الغياب يُحسب تلقائياً من تبويب الغيابات` : `المجموع الكلي (${schemeMax(subj.scheme)})`}</span><span id="mStats"></span><span class="entry-status" id="pasteStats">Enter للتنقل • لصق درجات Excel متاح</span></div>`
     : `<p class="muted">لا يوجد طلاب في الصف ${esc(UI.mClass)}.</p>`}</div>`;
 }
 const vt = t => `<span class="vt">${esc(t)}</span>`;
@@ -1044,15 +1299,15 @@ function monthlyTableHTML(subj, studs, month, mode, start = 0, pad = 0) {
     const rec = s && !blank ? S.grades.get(kM(s.id, subj.id, month)) : null;
     const val = it => rec && typeof rec.s[it.id] === 'number' ? rec.s[it.id] : null;
     html += `<tr><td class="no">${start + i + 1}</td><td class="nm">${s ? esc(s.name) : ''}</td>`;
-    let tot = 0, any = false;
+    let tot = 0, any = false, inputColumn = 0;
     sc.bands.forEach(b => {
       let bt = 0, bany = false;
       bandItems(b).forEach(it => {
         const v = val(it); if (v !== null) { bt += v; bany = true; }
-        html += edit ? `<td><input class="g" inputmode="decimal" autocomplete="off" value="${v === null ? '' : v}" data-sid="${s.id}" data-col="${it.id}" data-max="${it.max}" oninput="mInput(this)" onkeydown="gradeKey(event)" onfocus="this.select()"></td>`
+        html += edit ? `<td><input class="g" inputmode="decimal" autocomplete="off" aria-label="درجة ${esc(s.name)} — ${esc(it.name)} من ${it.max}" value="${v === null ? '' : v}" data-sid="${s.id}" data-col="${it.id}" data-max="${it.max}" data-ri="${i}" data-ci="${inputColumn++}" oninput="mInput(this)" onkeydown="gradeKey(event)" onpaste="gradePaste(event,this)" onfocus="this.select()"></td>`
           : `<td>${v === null ? '' : fmt(v)}</td>`;
       });
-      if (b.total && !isSimpleBand(b)) html += `<td class="sub" id="${edit ? `sb_${s.id}_${b.id}` : ''}">${bany ? fmt(bt) : ''}</td>`;
+      if (b.total && !isSimpleBand(b)) { html += `<td class="sub" id="${edit ? `sb_${s.id}_${b.id}` : ''}">${bany ? fmt(bt) : ''}</td>`; inputColumn++; }
       tot += bt; any = any || bany;
     });
     if (ag) {
@@ -1060,7 +1315,8 @@ function monthlyTableHTML(subj, studs, month, mode, start = 0, pad = 0) {
       html += `<td class="${edit ? 'auto' : ''}" title="${am ? `دوام ${am.c.days} • غياب ${am.c.A} • إجازة ${am.c.E} (معفاة ${am.c.Ex}) • تأخر ${am.c.L}` : 'لم يُسجَّل حضور هذا الشهر — الدرجة كاملة'}">${mp && mp.ab !== null ? fmt(mp.ab) : ''}</td>`
         + `<td class="sub" id="${edit ? 'rw_' + s.id : ''}">${mp && mp.raw !== null ? fmt(mp.raw) : ''}</td>`
         + `<td class="tot" id="${edit ? 'tt_' + s.id : ''}">${mp && mp.pct !== null ? fmt(mp.pct) : ''}</td></tr>`;
-    } else html += `<td class="tot" id="${edit ? 'tt_' + s.id : ''}">${any ? fmt(tot) : ''}</td></tr>`;
+      inputColumn += 3;
+    } else { html += `<td class="tot" id="${edit ? 'tt_' + s.id : ''}">${any ? fmt(tot) : ''}</td></tr>`; inputColumn++; }
   }
   return html + '</tbody></table>';
 }
@@ -1071,7 +1327,7 @@ function updateMonthlyStats() {
   const tots = studs.map(s => monthScore(s.id, subj, UI.mMonth)).filter(v => v !== null);
   el.textContent = `أُدخلت درجات ${tots.length} من ${studs.length}` + (tots.length ? ` • معدل الصف ${fmt(sum(tots) / tots.length)} • الناجحون ${tots.filter(t => t >= 50).length}` : '');
 }
-function mInput(el) {
+function mInput(el, { updateStats = true, silent = false } = {}) {
   const v = toNum(el.value), max = +el.dataset.max;
   const bad = v !== null && (isNaN(v) || v < 0 || v > max);
   el.classList.toggle('bad', bad);
@@ -1080,7 +1336,8 @@ function mInput(el) {
   if (bad) {
     // قيمة غير صالحة (نص أو خارج المدى): لا نحذف الدرجة المحفوظة، ونعيد القيمة السابقة إلى المربع
     const prev = rec.s[col]; el.value = (typeof prev === 'number') ? String(prev) : '';
-    toast('قيمة غير صالحة — لم تتغيّر الدرجة المحفوظة', 'bad');
+    el.classList.remove('bad');
+    if (!silent) toast('قيمة غير صالحة — لم تتغيّر الدرجة المحفوظة', 'bad');
   } else {
     if (v === null) delete rec.s[col]; else rec.s[col] = v;
     if (Object.keys(rec.s).length) S.grades.set(key, rec); else S.grades.delete(key);
@@ -1094,18 +1351,88 @@ function mInput(el) {
   });
   const t = monthTotal(sid, subj, UI.mMonth); $('tt_' + sid).textContent = t === null ? '' : fmt(t);
   const rw = $('rw_' + sid); if (rw) { const mp = monthParts(sid, subj, UI.mMonth); rw.textContent = mp.raw === null ? '' : fmt(mp.raw); }
-  updateMonthlyStats();
+  if (updateStats) updateMonthlyStats();
+  return !bad;
+}
+function focusFirstGrade() {
+  const first = $('mt')?.querySelector('input.g:not([disabled])');
+  if (!first) return toast('لا توجد خانات درجات في هذا الصف', 'bad');
+  first.focus(); first.select(); first.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+let pendingGradePaste = null;
+function gradePaste(event, start) {
+  const raw = event.clipboardData && event.clipboardData.getData('text/plain');
+  if (!raw || !/[\t\n]/.test(raw)) return;
+  event.preventDefault();
+  const rows = raw.replace(/\r/g, '').split('\n');
+  while (rows.length > 1 && rows[rows.length - 1] === '') rows.pop();
+  const matrix = rows.map(row => row.split('\t'));
+  const cells = matrix.reduce((n, row) => n + row.length, 0);
+  if (cells > 5000) return toast('الحد الأقصى للّصق دفعة واحدة 5000 خانة', 'bad');
+  const inputs = new Map([...start.closest('table').querySelectorAll('input.g[data-ri][data-ci]:not([disabled])')]
+    .map(input => [`${input.dataset.ri}:${input.dataset.ci}`, input]));
+  const actions = []; let invalid = 0, skipped = 0, overwrites = 0;
+  matrix.forEach((row, r) => row.forEach((rawValue, c) => {
+    const target = inputs.get(`${+start.dataset.ri + r}:${+start.dataset.ci + c}`);
+    if (!target) { skipped++; return; }
+    const value = rawValue.trim(), numeric = value === '' ? null : toNum(value);
+    if (value !== '' && (numeric === null || !Number.isFinite(numeric) || numeric < 0 || numeric > +target.dataset.max)) { invalid++; return; }
+    if (value === target.value.trim()) return;
+    if (target.value.trim() !== '') overwrites++;
+    actions.push({ target, value });
+  }));
+  if (!actions.length) return toast(invalid ? `لم تُغيّر الدرجات: ${invalid} قيمة غير صالحة` : 'لا توجد درجات جديدة للصق');
+  const summary = `<div class="entry-help">${ic('help')}<span>سيُدرج النظام <b>${actions.length} درجة</b>${overwrites ? `، منها <b>${overwrites} درجة موجودة</b> ستُستبدل` : ''}.${invalid ? ` تم تجاهل ${invalid} قيمة غير صالحة.` : ''}${skipped ? ` تم تجاهل ${skipped} خانة خارج الجدول.` : ''}</span></div>`;
+  if (overwrites) {
+    pendingGradePaste = { actions, invalid, skipped };
+    openModal('مراجعة لصق الدرجات', summary + '<p class="muted">لن تتغير أي درجة قبل تأكيدك.</p>',
+      `<button class="btn g" onclick="applyPendingGradePaste()">تأكيد اللصق</button><button class="btn" onclick="closeModal()">إلغاء</button>`);
+    return;
+  }
+  applyGradePaste({ actions, invalid, skipped });
+}
+function applyPendingGradePaste() {
+  const plan = pendingGradePaste; pendingGradePaste = null;
+  closeModal();
+  if (plan) applyGradePaste(plan);
+}
+function applyGradePaste({ actions, invalid, skipped }) {
+  let changed = 0, last = null;
+  const update = UI.tab === 'yearly' ? yInput : mInput;
+  actions.forEach(({ target, value }) => {
+    target.value = value;
+    if (update(target, { updateStats: false, silent: true })) { changed++; last = target; }
+  });
+  if (UI.tab === 'yearly') updateYearlyStats(); else updateMonthlyStats();
+  if (last) { last.focus(); last.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+  const details = [invalid ? `تجاهل ${invalid} قيمة غير صالحة` : '', skipped ? `تجاوز ${skipped} خانة خارج الجدول` : ''].filter(Boolean).join(' • ');
+  toast(`أُدخلت ${changed} درجة${details ? ` • ${details}` : ''}`, invalid ? 'bad' : 'ok');
 }
 function gradeKey(e) {
+  if (!['Enter', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+  const t = e.target, table = t.closest('table');
+  if (!table) return;
+  const all = [...table.querySelectorAll('input.g:not([disabled])')];
+  if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && t.dataset.ri !== undefined && t.dataset.ci !== undefined) {
+    const row = +t.dataset.ri + (e.key === 'ArrowUp' ? -1 : 1);
+    const next = table.querySelector(`input.g[data-ri="${row}"][data-ci="${t.dataset.ci}"]:not([disabled])`);
+    if (!next) return;
+    e.preventDefault(); next.focus(); next.select(); next.scrollIntoView({ block: 'nearest', inline: 'nearest' }); return;
+  }
   if (e.key !== 'Enter') return;
   e.preventDefault();
-  const t = e.target, all = [...t.closest('table').querySelectorAll('input.g:not([disabled])')];
   let next;
-  if (UI.dir === 'h') next = all[all.indexOf(t) + 1];
+  const dir = e.shiftKey ? -1 : 1;
+  if (UI.dir === 'h') next = all[all.indexOf(t) + dir];
   else {
     const cols = [...new Set(all.map(x => x.dataset.col))];
     const same = all.filter(x => x.dataset.col === t.dataset.col);
-    next = same[same.indexOf(t) + 1] || all.find(x => x.dataset.col === cols[cols.indexOf(t.dataset.col) + 1]);
+    const sameIndex = same.indexOf(t);
+    next = same[sameIndex + dir];
+    if (!next) {
+      const col = cols[cols.indexOf(t.dataset.col) + dir];
+      next = all.find(x => x.dataset.col === col);
+    }
   }
   if (next) { next.focus(); next.select(); next.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
 }
@@ -1115,12 +1442,12 @@ function monthlySheet(blank) {
   return sheetsJoin(paginate(studs, blank).map(pg => head + monthlyTableHTML(subj, pg.items, UI.mMonth, blank ? 'blank' : 'print', pg.start, blank ? perPage() : 0)
     + `<div class="sig"><div>معلم المادة<br>${esc(st.teacher)}</div></div>`), 'portrait');
 }
-function printMonthly(blank) {
-  flushSaves(); const subj = getSubj(UI.mSubj), html = monthlySheet(blank);
+async function printMonthly(blank) {
+  await flushSaves(); const subj = getSubj(UI.mSubj), html = monthlySheet(blank);
   if (!html) return toast('لا يوجد طلاب في هذا الصف', 'bad');
   showPrint(`درجات ${subj.name} - ${UI.mClass} - ${UI.mMonth}`, html, { portrait: true, xlsxName: `درجات_${subj.name}_${UI.mClass}_${UI.mMonth}` });
 }
-function exportMonthly() { const subj = getSubj(UI.mSubj); saveFile(xlsxFromHTML([{ name: UI.mMonth, html: monthlySheet(false), landscape: false }]), `درجات_${subj.name}_${UI.mClass}_${UI.mMonth}.xlsx`); }
+function exportMonthly() { printMonthly(false); }
 
 // ======================================================================
 //  السجل السنوي
@@ -1140,7 +1467,8 @@ function rYearly() {
       <button class="btn" onclick="printYearly(true)">${ic('print')} استمارة فارغة</button>
       <button class="btn g" onclick="exportYearly()">${ic('xls')} Excel</button>
     </div>
-    <div class="hint"><b>الخلايا الزرقاء</b> تُسحب تلقائياً من الدرجات الشهرية. إذا لم تُدخل تفاصيل شهر ما يمكنك كتابة مجموعه هنا مباشرة.
+    <div class="entry-help">${ic('help')}<span><b>إدخال سريع:</b> الصق درجات من Excel، أو اضغط على الخانة واكتب. الأسهم تنقلك عموديًا وEnter ينتقل للخانة التالية. الخلايا الزرقاء تُنقل تلقائيًا من الدرجات الشهرية.</span></div>
+    <div class="hint">إذا لم تُدخل تفاصيل شهر ما يمكنك كتابة مجموعه هنا مباشرة.
       أنت تكتب فقط: <b>نصف السنة</b> و<b>الامتحان النهائي</b> و<b>الدور الثاني</b> — والباقي يُحسب:<br>
       معدل الفصل = معدل أشهره • السعي السنوي = (معدل الفصل الأول + نصف السنة + معدل الفصل الثاني) ÷ 3 •
       الدرجة النهائية = (السعي + النهائي) ÷ 2 • من تقل درجته عن 50 يدخل الدور الثاني: النهائية = (السعي + الدور الثاني) ÷ 2
@@ -1163,18 +1491,18 @@ function yearlyTableHTML(subj, studs, mode, start = 0, pad = 0) {
     const s = studs[i];
     if (!s || blank) { body += `<tr><td>${start + i + 1}</td><td>${s ? esc(s.num || '') : ''}</td><td class="nm">${s ? esc(s.name) : ''}</td>${'<td></td>'.repeat(T1.length + T2.length + 9)}</tr>`; continue; }
     const c = yearCalc(s.id, subj), y = S.grades.get(kY(s.id, subj.id)) || {};
-    const monthCell = m => {
+    const monthCell = (m, col) => {
       const mv = monthValue(s.id, subj, m);
       if (!edit) return `<td>${fmt(mv.v)}</td>`;
       if (mv.src === 'detail') return `<td class="auto" title="من الدرجات الشهرية">${fmt(mv.v)}</td>`;
-      return `<td><input class="g" inputmode="decimal" data-sid="${s.id}" data-col="m:${esc(m)}" data-kind="month" data-m="${esc(m)}" data-max="100" value="${mv.v ?? ''}" oninput="yInput(this)" onkeydown="gradeKey(event)" onfocus="this.select()"></td>`;
+      return `<td><input class="g" inputmode="decimal" data-sid="${s.id}" data-col="m:${esc(m)}" data-kind="month" data-m="${esc(m)}" data-max="100" data-ri="${i}" data-ci="${col}" value="${mv.v ?? ''}" oninput="yInput(this)" onkeydown="gradeKey(event)" onpaste="gradePaste(event,this)" onfocus="this.select()"></td>`;
     };
-    const inp = (kind, v) => edit ? `<td><input class="g" inputmode="decimal" data-sid="${s.id}" data-col="${kind}" data-kind="${kind}" data-max="100" value="${v ?? ''}" oninput="yInput(this)" onkeydown="gradeKey(event)" onfocus="this.select()"></td>` : `<td>${fmt(v)}</td>`;
+    const inp = (kind, v, col) => edit ? `<td><input class="g" inputmode="decimal" data-sid="${s.id}" data-col="${kind}" data-kind="${kind}" data-max="100" data-ri="${i}" data-ci="${col}" value="${v ?? ''}" oninput="yInput(this)" onkeydown="gradeKey(event)" onpaste="gradePaste(event,this)" onfocus="this.select()"></td>` : `<td>${fmt(v)}</td>`;
     const res = (v, id) => `<td class="${v === null ? 'calc' : v < 50 ? 'fail' : 'pass'}" id="${edit ? id : ''}">${fmt(v)}</td>`;
     body += `<tr><td class="no">${start + i + 1}</td><td>${esc(s.num || '')}</td><td class="nm">${esc(s.name)}</td>
-      ${T1.map(monthCell).join('')}<td class="calc" id="${edit ? 'a1_' + s.id : ''}">${fmt(c.a1)}</td>${inp('mid', y.mid)}
-      ${T2.map(monthCell).join('')}<td class="calc" id="${edit ? 'a2_' + s.id : ''}">${fmt(c.a2)}</td>
-      <td class="calc" id="${edit ? 'ef_' + s.id : ''}">${fmt(c.effort)}</td>${inp('fin', y.fin)}${res(c.final, 'fn_' + s.id)}${inp('sec', y.sec)}${res(c.final2, 'f2_' + s.id)}</tr>`;
+      ${T1.map((m, j) => monthCell(m, j)).join('')}<td class="calc" id="${edit ? 'a1_' + s.id : ''}">${fmt(c.a1)}</td>${inp('mid', y.mid, T1.length + 1)}
+      ${T2.map((m, j) => monthCell(m, T1.length + 2 + j)).join('')}<td class="calc" id="${edit ? 'a2_' + s.id : ''}">${fmt(c.a2)}</td>
+      <td class="calc" id="${edit ? 'ef_' + s.id : ''}">${fmt(c.effort)}</td>${inp('fin', y.fin, T1.length + T2.length + 4)}${res(c.final, 'fn_' + s.id)}${inp('sec', y.sec, T1.length + T2.length + 6)}${res(c.final2, 'f2_' + s.id)}</tr>`;
   }
   return `<table class="${edit ? 't' : 'pt'}"><thead>${head}</thead><tbody>${body}</tbody></table>`;
 }
@@ -1187,7 +1515,7 @@ function updateYearlyStats() {
   el.innerHTML = `<span><i style="background:#eef6ff"></i>منقولة من الشهري</span><span><i style="background:#e5f4e7"></i>ناجح</span><span><i style="background:#fdecec"></i>راسب / دور ثانٍ</span>
     <span>اكتملت النتيجة: ${done.length} من ${studs.length}${done.length ? ` • ناجح ${done.filter(c => c.final >= 50).length} • دور ثانٍ ${done.filter(c => c.final < 50).length}` : ''}</span>`;
 }
-function yInput(el) {
+function yInput(el, { updateStats = true, silent = false } = {}) {
   const v = toNum(el.value), bad = v !== null && (isNaN(v) || v < 0 || v > 100);
   el.classList.toggle('bad', bad);
   const sid = el.dataset.sid, subj = getSubj(UI.ySubj), key = kY(sid, subj.id), kind = el.dataset.kind;
@@ -1197,7 +1525,8 @@ function yInput(el) {
     // قيمة غير صالحة: لا نحذف الدرجة المحفوظة، ونعيد القيمة السابقة إلى المربع
     const prev = kind === 'month' ? rec.months[el.dataset.m] : rec[kind];
     el.value = (typeof prev === 'number') ? String(prev) : '';
-    toast('قيمة غير صالحة — لم تتغيّر الدرجة المحفوظة', 'bad');
+    el.classList.remove('bad');
+    if (!silent) toast('قيمة غير صالحة — لم تتغيّر الدرجة المحفوظة', 'bad');
   } else {
     const val = (v === null) ? undefined : v;
     if (kind === 'month') { if (val === undefined) delete rec.months[el.dataset.m]; else rec.months[el.dataset.m] = val; }
@@ -1209,7 +1538,8 @@ function yInput(el) {
   const c = yearCalc(sid, subj);
   const setRes = (id, v) => { const e = $(id); if (!e) return; e.textContent = fmt(v); if (id.startsWith('f')) e.className = v === null ? 'calc' : v < 50 ? 'fail' : 'pass'; };
   setRes('a1_' + sid, c.a1); setRes('a2_' + sid, c.a2); setRes('ef_' + sid, c.effort); setRes('fn_' + sid, c.final); setRes('f2_' + sid, c.final2);
-  updateYearlyStats();
+  if (updateStats) updateYearlyStats();
+  return !bad;
 }
 function yearlySheet(blank) {
   const subj = getSubj(UI.ySubj), studs = classStudents(UI.yClass), st = S.settings;
@@ -1219,20 +1549,27 @@ function yearlySheet(blank) {
   return sheetsJoin(paginate(studs, blank).map(pg => head + yearlyTableHTML(subj, pg.items, blank ? 'blank' : 'print', pg.start, blank ? perPage() : 0)
     + `<div class="sig"><div>معلم المادة<br>${esc(st.teacher)}</div><div>مدير المدرسة<br>${esc(st.principal)}</div></div>`));
 }
-function printYearly(blank) {
-  flushSaves(); const subj = getSubj(UI.ySubj), html = yearlySheet(blank);
+async function printYearly(blank) {
+  await flushSaves(); const subj = getSubj(UI.ySubj), html = yearlySheet(blank);
   if (!html) return toast('لا يوجد طلاب في هذا الصف', 'bad');
   showPrint(`السجل السنوي - ${subj.name} - ${UI.yClass}`, html, { xlsxName: `السجل_السنوي_${subj.name}_${UI.yClass}` });
 }
-function exportYearly() { const subj = getSubj(UI.ySubj); saveFile(xlsxFromHTML([{ name: 'السجل السنوي', html: yearlySheet(false) }]), `السجل_السنوي_${subj.name}_${UI.yClass}.xlsx`); }
+function exportYearly() { printYearly(false); }
 
 // ======================================================================
 //  دفاتر الأسئلة
 // ======================================================================
 const Q_TYPES = { mcq: 'اختيار من متعدد', tf: 'صح أم خطأ', fill: 'أكمل الفراغ', match: 'صِل بين المجموعتين', essay: 'أجب عمّا يأتي', define: 'عرِّف ما يأتي' };
 const EXAM_KINDS = [['monthly', 'امتحان شهري'], ['mid', 'امتحان نصف السنة'], ['final', 'امتحان نهاية السنة'], ['second', 'امتحان الدور الثاني']];
-const newQ = () => ({ id: uid(), type: 'essay', marks: 10, topic: '', text: '', options: ['', '', '', ''], a: ['', '', '', ''], b: ['', '', '', ''], answer: '' });
+const newQ = () => ({ id: uid(), type: 'essay', marks: 10, topic: '', text: '', branches: [], options: ['', '', '', ''], a: ['', '', '', ''], b: ['', '', '', ''], answer: '' });
 const examLabel = e => e.kind === 'monthly' ? 'امتحان شهر ' + e.month : (EXAM_KINDS.find(k => k[0] === e.kind) || [, ''])[1];
+const examTotal = e => sum((e.qs || []).map(q => +q.marks || 0));
+function branchMark(q, index) {
+  const count = (q.branches || []).length;
+  if (!count) return 0;
+  const tenths = Math.round((+q.marks || 0) * 10), base = Math.floor(tenths / count), remainder = tenths - base * count;
+  return (base + (index < remainder ? 1 : 0)) / 10;
+}
 let refText = '', refName = '';
 
 function rExams() {
@@ -1242,42 +1579,450 @@ function rExams() {
     <button class="btn g" onclick="newExam()">${ic('plus')} دفتر أسئلة جديد</button>
     <div style="margin-top:.8rem">${S.exams.length ? S.exams.slice().sort((a, b) => (b.updated || '').localeCompare(a.updated || '')).map(e => {
       const subj = getSubj(e.subj);
-      return `<div class="li" style="border-right-color:var(--acc)"><div><b>${esc(examLabel(e))} — ${esc(subj ? subj.name : '')}</b> ${e.cls ? '<span class="muted">| ' + esc(e.cls) + '</span>' : ''}<br>
-        <span class="muted">${e.qs.length} سؤال • ${sum(e.qs.map(q => q.marks))} درجة • ${esc(e.time)}</span></div>
+      const questions = Array.isArray(e.qs) ? e.qs : [];
+      const isPaper = e.editorMode === 'document';
+      return `<div class="li exam-library-item"><div><b>${esc(examLabel(e))} — ${esc(subj ? subj.name : '')}</b> ${e.cls ? '<span class="muted">| ' + esc(e.cls) + '</span>' : ''}<br>
+        <span class="muted">${isPaper ? `${paperPagesCount(e.paperLayout)} صفحات • محرر حر` : `${questions.length} سؤال • ${examTotal(e)} درجة`} • ${esc(e.time || '')}</span></div>
         <div class="acts"><button class="btn sm p" onclick="openExam('${e.id}')">${ic('edit')} فتح</button>
-        <button class="btn sm" onclick="printExam('${e.id}',false)">${ic('print')} أسئلة</button>
-        <button class="btn sm g" onclick="printExam('${e.id}',true)">${ic('print')} مع الأجوبة</button>
-        <button class="btn sm y" onclick="wordExam('${e.id}',false)">${ic('doc')} Word</button>
+        <button class="btn sm" onclick="printExam('${e.id}',false)">${ic('print')} معاينة</button>
+        ${questions.length ? `<button class="btn sm g" onclick="printExam('${e.id}',true)">${ic('check')} نموذج الإجابة</button>` : ''}
+        <button class="btn sm y" onclick="duplicateExam('${e.id}')">${ic('copy')} نسخ</button>
         <button class="btn sm r" onclick="deleteExam('${e.id}')">${ic('trash')}</button></div></div>`;
     }).join('') : '<p class="muted">لا توجد دفاتر أسئلة محفوظة.</p>'}</div></div>`;
 }
 function newExam() {
   const cur = MONTH_NAMES[new Date().getMonth()];
-  UI.exam = { id: uid(), subj: S.subjects[0].id, cls: S.classes[0] || '', kind: 'monthly', month: allMonths().includes(cur) ? cur : allMonths()[0], time: 'ساعة واحدة', qs: [newQ(), newQ(), newQ()], isNew: true };
+  UI.exam = { id: uid(), subj: S.subjects[0].id, cls: S.classes[0] || '', kind: 'monthly', month: allMonths().includes(cur) ? cur : allMonths()[0], time: 'ساعة واحدة', qs: [], editorMode: 'document', paperLayout: blankPaperLayout(), isNew: true };
+  UI.paperPage = 0; UI.paperBlock = -1;
   render();
 }
-function openExam(id) { UI.exam = clone(S.exams.find(e => e.id === id)); render(); }
-function examEditorHTML() {
-  const e = UI.exam, total = sum(e.qs.map(q => q.marks));
-  const qHTML = (q, i) => `<div class="band-box" style="border-right:4px solid var(--sec)">
-    <div class="row" style="align-items:center">
-      <b style="color:var(--pri)">السؤال ${Q_ORD[i] || i + 1}</b>
-      <div class="f"><select class="in" onchange="qSet(${i},'type',this.value,true)">${opts(Object.entries(Q_TYPES), q.type)}</select></div>
-      <div class="f" style="flex:0 0 110px"><input class="in" type="number" min="0" value="${q.marks}" onchange="qSet(${i},'marks',+this.value||0,true)" title="الدرجة"></div>
-      <button class="btn sm" onclick="qMove(${i},-1)" ${i === 0 ? 'disabled' : ''}>▲</button><button class="btn sm" onclick="qMove(${i},1)" ${i === e.qs.length - 1 ? 'disabled' : ''}>▼</button>
-      <button class="btn sm r" onclick="qDel(${i})">${ic('trash')}</button>
+function openExam(id) {
+  const exam = S.exams.find(e => e.id === id);
+  if (!exam) return toast('لم يُعثر على دفتر الأسئلة', 'bad');
+  UI.exam = clone(exam); UI.paperPage = 0; UI.paperBlock = -1; render();
+}
+function duplicateExam(id) {
+  const source = S.exams.find(e => e.id === id);
+  if (!source) return toast('لم يُعثر على دفتر الأسئلة', 'bad');
+  UI.exam = { ...clone(source), id: uid(), qs: clone(source.qs), isNew: true };
+  UI.paperPage = 0; UI.paperBlock = -1;
+  delete UI.exam.updated;
+  render(); toast('نسخة جديدة جاهزة للتعديل؛ الدفتر الأصلي لم يتغير');
+}
+const PAPER_COLORS = {
+  ink: { label: 'أسود', value: '#17212d' }, navy: { label: 'كحلي', value: '#173b5e' },
+  blue: { label: 'أزرق', value: '#2f64a0' }, green: { label: 'أخضر', value: '#277255' },
+  red: { label: 'عنابي', value: '#98464d' }
+};
+function blankPaperLayout() { return { version: 1, orientation: 'portrait', border: true, pages: [{ blocks: [] }] }; }
+function paperClamp(value, min, max, fallback) {
+  const n = Number(value);
+  const safeFallback = Number.isFinite(Number(fallback)) ? Number(fallback) : min;
+  return Math.min(max, Math.max(min, Number.isFinite(n) ? n : safeFallback));
+}
+function paperNormalizeBlock(block) {
+  const b = block && typeof block === 'object' ? block : {};
+  const width = paperClamp(b.width, 16, 96, 84);
+  return {
+    type: ['title', 'text', 'question', 'metadata', 'rule'].includes(b.type) ? b.type : 'text',
+    text: String(b.text ?? ''),
+    x: paperClamp(b.x, 0, 100 - width, 6),
+    y: paperClamp(b.y, 0, 98, 8),
+    width,
+    fontSize: paperClamp(b.fontSize, 8, 42, 14),
+    align: ['right', 'center', 'left'].includes(b.align) ? b.align : 'right',
+    color: Object.prototype.hasOwnProperty.call(PAPER_COLORS, b.color) ? b.color : 'ink',
+    bold: !!b.bold, italic: !!b.italic, underline: !!b.underline
+  };
+}
+function paperEnsureLayout(exam) {
+  if (!exam.paperLayout || typeof exam.paperLayout !== 'object') exam.paperLayout = blankPaperLayout();
+  const layout = exam.paperLayout;
+  layout.version = 1;
+  layout.orientation = layout.orientation === 'landscape' ? 'landscape' : 'portrait';
+  layout.border = layout.border !== false;
+  layout.pages = Array.isArray(layout.pages) && layout.pages.length ? layout.pages : [{ blocks: [] }];
+  layout.pages = layout.pages.map(page => ({
+    blocks: Array.isArray(page && page.blocks) ? page.blocks.map(paperNormalizeBlock) : []
+  }));
+  return layout;
+}
+function paperPagesCount(layout) { return Array.isArray(layout && layout.pages) && layout.pages.length ? layout.pages.length : 1; }
+function paperSelectedBlock() {
+  const exam = UI.exam;
+  if (!exam || !exam.paperLayout) return null;
+  const layout = exam.paperLayout, page = layout.pages && layout.pages[UI.paperPage];
+  return page && Array.isArray(page.blocks) ? page.blocks[UI.paperBlock] || null : null;
+}
+function paperTextRows(block) {
+  const columns = Math.max(14, Math.floor(block.width * .72 * 14 / block.fontSize));
+  const rows = block.text.split('\n').reduce((count, line) => count + Math.max(1, Math.ceil([...line].length / columns)), 0);
+  return Math.min(28, Math.max(2, rows));
+}
+function paperBlockHeight(block) {
+  if (block.type === 'rule') return 2;
+  const lineHeight = block.fontSize * .19;
+  const columns = Math.max(14, Math.floor(block.width * .72 * 14 / block.fontSize));
+  const lines = block.text.split('\n').reduce((count, line) => count + Math.max(1, Math.ceil([...line].length / columns)), 0);
+  return Math.max(2.5, lines * lineHeight);
+}
+function paperFlowPages(entries) {
+  const pages = [{ blocks: [] }];
+  let y = 6;
+  entries.forEach(entry => {
+    const block = paperNormalizeBlock({ ...entry, x: 6, y, width: 88 });
+    const height = paperBlockHeight(block);
+    if (y + height > 94 && pages[pages.length - 1].blocks.length) { pages.push({ blocks: [] }); y = 6; block.y = y; }
+    pages[pages.length - 1].blocks.push(block);
+    y += height + 2.2;
+  });
+  return pages;
+}
+function paperQuestionText(question, index) {
+  const lines = [`س${index + 1}/ ${Q_TYPES[question.type] || 'سؤال'} (${+question.marks || 0} درجة)`];
+  if (question.text) lines.push(question.text);
+  (Array.isArray(question.branches) ? question.branches : []).forEach((branch, branchIndex) => {
+    if (branch && String(branch.text || '').trim()) lines.push(`${'أبجدهوز'[branchIndex] || branchIndex + 1}- ${branch.text} (${branchMark(question, branchIndex)} درجة)`);
+  });
+  if (question.type === 'mcq') (question.options || []).forEach((option, optionIndex) => { if (option) lines.push(`${'أبجد'[optionIndex] || optionIndex + 1}) ${option}`); });
+  if (question.type === 'tf') lines.push('(   ) صح     (   ) خطأ');
+  if (question.type === 'match') (question.a || []).forEach((item, itemIndex) => {
+    if (item || (question.b || [])[itemIndex]) lines.push(`${itemIndex + 1}- ${item || ''}     ${'أبجدهو'[itemIndex] || itemIndex + 1}- ${question.b[itemIndex] || ''}`);
+  });
+  return lines.join('\n');
+}
+function paperLayoutFromQuestions(exam) {
+  const questions = Array.isArray(exam.qs) ? exam.qs : [];
+  if (!questions.length) return blankPaperLayout();
+  const subject = getSubj(exam.subj);
+  const entries = [
+    { type: 'title', text: `${examLabel(exam)}${subject ? ' — ' + subject.name : ''}`, fontSize: 18, bold: true, align: 'center', color: 'navy' },
+    { type: 'metadata', text: `${S.settings.school}\nالصف: ${exam.cls || ''}     الوقت: ${exam.time || ''}\nالعام الدراسي: ${S.settings.year}`, fontSize: 12, align: 'center', color: 'navy' },
+    { type: 'text', text: 'اسم الطالب: ........................................................', fontSize: 12 }
+  ];
+  questions.forEach((question, index) => entries.push({ type: 'question', text: paperQuestionText(question, index), fontSize: 14, width: 88 }));
+  return { ...blankPaperLayout(), pages: paperFlowPages(entries) };
+}
+function paperHasText(layout) {
+  return !!layout && Array.isArray(layout.pages) && layout.pages.some(page =>
+    Array.isArray(page.blocks) && page.blocks.some(block => block.type !== 'rule' && String(block.text || '').trim())
+  );
+}
+function paperOverflowPages(layout) {
+  return layout.pages.map((page, index) => ({
+    index, count: page.blocks.filter(block => block.text.trim() && block.y + paperBlockHeight(block) > 98).length
+  })).filter(page => page.count);
+}
+function paperBlockMarkup(block, pageIndex, blockIndex) {
+  const selected = UI.paperPage === pageIndex && UI.paperBlock === blockIndex;
+  const color = PAPER_COLORS[block.color].value;
+  const style = `right:${block.x}%;top:${block.y}%;width:${block.width}%;font-size:${block.fontSize}pt;color:${color};text-align:${block.align};font-weight:${block.bold ? 800 : 400};font-style:${block.italic ? 'italic' : 'normal'};text-decoration:${block.underline ? 'underline' : 'none'}`;
+  return `<div id="paper-block-${pageIndex}-${blockIndex}" class="paper-block ${block.type}${selected ? ' selected' : ''}" style="${style}" data-paper-block="${pageIndex}:${blockIndex}">
+    <button class="paper-block-grip" type="button" aria-label="اسحب لتحريك العنصر" title="اسحب لتحريك العنصر" onpointerdown="paperStartDrag(event,${pageIndex},${blockIndex})">${ic('more')}</button>
+    ${block.type === 'rule' ? '' : `<textarea aria-label="نص العنصر ${blockIndex + 1}" rows="${paperTextRows(block)}" placeholder="اكتب هنا..." onfocus="paperSelectBlock(${pageIndex},${blockIndex})" oninput="paperTextChanged(${pageIndex},${blockIndex},this)">${esc(block.text)}</textarea>`}
+  </div>`;
+}
+function paperOverflowMarkup(layout) {
+  const pages = paperOverflowPages(layout);
+  const message = pages.length ? `قد تتجاوز عناصر حدود الصفحة ${pages.map(page => page.index + 1).join('، ')}. انقلها إلى صفحة أخرى أو صغّر النص قبل المعاينة.` : '';
+  return `<div id="paperOverflow" class="paper-overflow${message ? '' : ' hidden'}" role="status">${esc(message)}</div>`;
+}
+function paperDocumentEditorHTML(exam) {
+  const layout = paperEnsureLayout(exam);
+  if (UI.paperPage >= layout.pages.length) UI.paperPage = 0;
+  const selected = paperSelectedBlock(), disabled = selected ? '' : ' disabled';
+  const pageIndex = UI.paperPage;
+  const pages = layout.pages.map((page, index) => `<section class="paper-page-card">
+    <div class="paper-page-label"><span>الصفحة ${index + 1}</span><button class="btn sm r" type="button" onclick="paperDeletePage(${index})" ${layout.pages.length === 1 ? 'disabled' : ''}>حذف الصفحة</button></div>
+    <div id="paper-page-${index}" class="paper-canvas${layout.orientation === 'landscape' ? ' landscape' : ''}" onclick="paperSelectPage(${index},event)">
+      ${page.blocks.map((block, blockIndex) => paperBlockMarkup(block, index, blockIndex)).join('')}
+      ${page.blocks.length ? '' : '<div class="paper-empty"><b>صفحة فارغة</b>أضف عنوانًا أو نصًا، ثم اسحبه إلى المكان الذي تريده.</div>'}
     </div>
-    <div class="row" style="margin-top:.5rem"><div class="f" style="flex:3 1 240px"><input class="in" placeholder="موضوع السؤال للذكاء الاصطناعي (مثال: الجملة الاسمية)" value="${esc(q.topic)}" onchange="qSet(${i},'topic',this.value)"></div>
-      <button class="btn y" id="ai${i}" onclick="aiQuestion(${i})">${ic('magic')} توليد</button></div>
-    <div class="f" style="margin-top:.5rem"><label>نص السؤال</label><textarea class="in" onchange="qSet(${i},'text',this.value)">${esc(q.text)}</textarea></div>
+  </section>`).join('');
+  const fontSize = selected ? selected.fontSize : 14, align = selected ? selected.align : 'right';
+  const color = selected ? selected.color : 'ink', width = selected ? selected.width : 84;
+  return `<div class="card"><div class="exam-studio-head"><div><h2>مصمم ورقة الامتحان</h2><p>اكتب مباشرةً على الورقة. اسحب مقبض النقاط لتحريك أي عنصر.</p></div><div class="exam-summary"><span>${layout.pages.length} صفحة</span><button class="btn sm" type="button" onclick="examSetMode('questions')">الأسئلة المنظّمة</button></div></div>
+    <div class="row">
+      <div class="f"><label>المادة</label><select class="in" onchange="UI.exam.subj=this.value">${opts(S.subjects.map(s => [s.id, s.name]), exam.subj)}</select></div>
+      <div class="f"><label>الصف</label><select class="in" onchange="UI.exam.cls=this.value">${opts(S.classes, exam.cls)}</select></div>
+      <div class="f"><label>نوع الامتحان</label><select class="in" onchange="UI.exam.kind=this.value;render()">${opts(EXAM_KINDS, exam.kind)}</select></div>
+      ${exam.kind === 'monthly' ? `<div class="f"><label>الشهر</label><select class="in" onchange="UI.exam.month=this.value">${opts(ACADEMIC_MONTHS, exam.month)}</select></div>` : ''}
+      <div class="f"><label>الوقت</label><select class="in" onchange="UI.exam.time=this.value">${opts(['نصف ساعة', 'ساعة واحدة', 'ساعة ونصف', 'ساعتان', 'ساعتان ونصف', 'ثلاث ساعات'], exam.time)}</select></div>
+    </div>
+    <div class="paper-editor">
+      <p class="paper-help">اختر عنصرًا لإضافته، اكتب داخله، ثم حرّكه من المقبض. يمكنك تغيير الخط والمحاذاة أو إضافة صفحات. لا تُحفظ التعديلات حتى تضغط «حفظ».</p>
+      <div class="paper-tools">
+        <div class="paper-tools-row paper-add-tools" aria-label="إضافة عناصر إلى الورقة">
+          <button class="btn sm p" type="button" onclick="paperAddBlock('title')">عنوان</button>
+          <button class="btn sm" type="button" onclick="paperAddBlock('text')">نص</button>
+          <button class="btn sm" type="button" onclick="paperAddBlock('question')">سؤال</button>
+          <button class="btn sm" type="button" onclick="paperAddBlock('metadata')">بيانات الورقة</button>
+          <button class="btn sm" type="button" onclick="paperAddBlock('rule')">خط فاصل</button>
+          <button class="btn sm g" type="button" onclick="paperAddPage()">${ic('plus')} صفحة جديدة</button>
+        </div>
+        <div class="paper-tools-row">
+          <label class="f">حجم الخط<select class="in" id="paperFontSize" onchange="paperSetBlockStyle('fontSize',this.value)"${disabled}>${opts([8,10,12,14,16,18,20,24,28,32,36,42], fontSize)}</select></label>
+          <label class="f">المحاذاة<select class="in" id="paperAlign" onchange="paperSetBlockStyle('align',this.value)"${disabled}>${opts([['right','يمين'],['center','وسط'],['left','يسار']], align)}</select></label>
+          <label class="f">اللون<select class="in" id="paperColor" onchange="paperSetBlockStyle('color',this.value)"${disabled}>${opts(Object.entries(PAPER_COLORS).map(([key,value]) => [key,value.label]), color)}</select></label>
+          <label class="f">عرض العنصر<select class="in" id="paperWidth" onchange="paperSetBlockStyle('width',this.value)"${disabled}>${opts([['30','ضيق'],['50','متوسط'],['70','واسع'],['84','عريض'],['96','كامل']], width)}</select></label>
+          <button class="btn sm" id="paperBold" type="button" aria-pressed="${selected && selected.bold}" onclick="paperToggleBlockStyle('bold')"${disabled}>عريض</button>
+          <button class="btn sm" id="paperItalic" type="button" aria-pressed="${selected && selected.italic}" onclick="paperToggleBlockStyle('italic')"${disabled}>مائل</button>
+          <button class="btn sm" id="paperUnderline" type="button" aria-pressed="${selected && selected.underline}" onclick="paperToggleBlockStyle('underline')"${disabled}>تحته خط</button>
+          <label class="f">انقل إلى الصفحة<select class="in" id="paperMovePage" onchange="paperMoveSelectedPage(this.value)"${disabled}>${layout.pages.map((_, index) => `<option value="${index}"${index === pageIndex ? ' selected' : ''}>${index + 1}</option>`).join('')}</select></label>
+        </div>
+        <div class="paper-tools-row">
+          <span class="muted">تحريك دقيق:</span>
+          <button class="btn sm" type="button" aria-label="تحريك إلى الأعلى" onclick="paperNudge('up')"${disabled}>↑</button>
+          <button class="btn sm" type="button" aria-label="تحريك إلى الأسفل" onclick="paperNudge('down')"${disabled}>↓</button>
+          <button class="btn sm" type="button" aria-label="تحريك إلى اليمين" onclick="paperNudge('right')"${disabled}>→</button>
+          <button class="btn sm" type="button" aria-label="تحريك إلى اليسار" onclick="paperNudge('left')"${disabled}>←</button>
+          <label class="chip"><input type="checkbox" ${layout.border ? 'checked' : ''} onchange="paperSetBorder(this.checked)"> إطار الصفحة</label>
+          <label class="f">اتجاه الصفحة<select class="in" onchange="paperSetOrientation(this.value)">${opts([['portrait','عمودي'],['landscape','أفقي']], layout.orientation)}</select></label>
+          <button class="btn sm r" type="button" onclick="paperDeleteSelected()"${disabled}>حذف العنصر المحدد</button>
+        </div>
+      </div>
+      ${paperOverflowMarkup(layout)}
+      <div class="paper-pages">${pages}</div>
+    </div>
+    <div class="btns exam-actions">
+      <button class="btn g" onclick="saveExam()">${ic('check')} حفظ الورقة</button>
+      <button class="btn p" onclick="previewExam(false)">${ic('print')} معاينة / PDF</button>
+      ${Array.isArray(exam.qs) && exam.qs.length ? `<button class="btn p" onclick="previewExam(true)">${ic('check')} نموذج الإجابة</button>` : ''}
+      <button class="btn" onclick="if(confirm('الخروج دون حفظ التغييرات؟')){UI.exam=null;render()}">رجوع</button>
+    </div></div>`;
+}
+function examSetMode(mode) {
+  if (!UI.exam || !['document', 'questions'].includes(mode)) return;
+  if (mode === 'document') {
+    if (!UI.exam.paperLayout || !paperHasText(paperEnsureLayout(UI.exam))) UI.exam.paperLayout = paperLayoutFromQuestions(UI.exam);
+    paperEnsureLayout(UI.exam); UI.paperPage = 0; UI.paperBlock = -1;
+  } else {
+    if (!Array.isArray(UI.exam.qs)) UI.exam.qs = [];
+    if (!UI.exam.qs.length) UI.exam.qs.push(newQ());
+  }
+  UI.exam.editorMode = mode; render();
+}
+function paperSelectPage(index, event) {
+  UI.paperPage = index;
+  if (!event || !event.target.closest('.paper-block')) UI.paperBlock = -1;
+  paperUpdateSelection(); paperUpdateToolbar();
+}
+function paperSelectBlock(pageIndex, blockIndex) {
+  UI.paperPage = pageIndex; UI.paperBlock = blockIndex;
+  paperUpdateSelection(); paperUpdateToolbar();
+}
+function paperUpdateSelection() {
+  document.querySelectorAll('.paper-block').forEach(element => {
+    const [page, block] = element.dataset.paperBlock.split(':').map(Number);
+    element.classList.toggle('selected', page === UI.paperPage && block === UI.paperBlock);
+  });
+}
+function paperUpdateToolbar() {
+  const block = paperSelectedBlock(), disabled = !block || block.type === 'rule';
+  const setValue = (id, value) => { const element = $(id); if (element && block) element.value = String(value); };
+  if (block) {
+    setValue('paperFontSize', block.fontSize); setValue('paperAlign', block.align);
+    setValue('paperColor', block.color); setValue('paperWidth', block.width); setValue('paperMovePage', UI.paperPage);
+  }
+  [['paperBold','bold'],['paperItalic','italic'],['paperUnderline','underline']].forEach(([id,key]) => {
+    const button = $(id); if (button) { button.disabled = disabled; button.setAttribute('aria-pressed', String(!!(block && block[key]))); }
+  });
+  ['paperFontSize','paperAlign','paperColor','paperWidth','paperMovePage'].forEach(id => { const element=$(id); if(element)element.disabled=disabled; });
+  document.querySelectorAll('.paper-tools-row button[aria-label^="تحريك"],.paper-tools-row button[onclick="paperDeleteSelected()"]').forEach(button => { button.disabled = disabled; });
+}
+function paperApplyBlockStyle(pageIndex, blockIndex, block) {
+  const element = $(`paper-block-${pageIndex}-${blockIndex}`);
+  if (!element) return;
+  const color = PAPER_COLORS[block.color] ? PAPER_COLORS[block.color].value : PAPER_COLORS.ink.value;
+  element.style.right = block.x + '%'; element.style.top = block.y + '%'; element.style.width = block.width + '%';
+  element.style.fontSize = block.fontSize + 'pt'; element.style.color = color; element.style.textAlign = block.align;
+  element.style.fontWeight = block.bold ? '800' : '400'; element.style.fontStyle = block.italic ? 'italic' : 'normal';
+  element.style.textDecoration = block.underline ? 'underline' : 'none';
+}
+function paperSetBlockStyle(key, value) {
+  const block = paperSelectedBlock();
+  if (!block) return;
+  if (key === 'fontSize') block.fontSize = paperClamp(value, 8, 42, 14);
+  else if (key === 'width') block.width = paperClamp(value, 16, 96, 84);
+  else if (key === 'align' && ['right','center','left'].includes(value)) block.align = value;
+  else if (key === 'color' && Object.prototype.hasOwnProperty.call(PAPER_COLORS, value)) block.color = value;
+  block.x = paperClamp(block.x, 0, 100 - block.width, 6);
+  paperApplyBlockStyle(UI.paperPage, UI.paperBlock, block); paperUpdateToolbar(); paperUpdateWarnings();
+}
+function paperToggleBlockStyle(key) {
+  if (!['bold','italic','underline'].includes(key)) return;
+  const block = paperSelectedBlock(); if (!block || block.type === 'rule') return;
+  block[key] = !block[key]; paperApplyBlockStyle(UI.paperPage, UI.paperBlock, block); paperUpdateToolbar();
+}
+function paperTextChanged(pageIndex, blockIndex, input) {
+  const page = paperEnsureLayout(UI.exam).pages[pageIndex], block = page && page.blocks[blockIndex];
+  if (!block) return;
+  block.text = input.value; input.style.height = 'auto'; input.style.height = input.scrollHeight + 'px';
+  paperUpdateWarnings();
+}
+function paperStartDrag(event, pageIndex, blockIndex) {
+  if (event.button !== undefined && event.button !== 0) return;
+  const page = $('paper-page-' + pageIndex), block = paperEnsureLayout(UI.exam).pages[pageIndex].blocks[blockIndex];
+  if (!page || !block) return;
+  paperSelectBlock(pageIndex, blockIndex);
+  UI.paperDrag = { pageIndex, blockIndex, pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, x: block.x, y: block.y, width: page.clientWidth, height: page.clientHeight };
+  if (typeof event.currentTarget.setPointerCapture === 'function') event.currentTarget.setPointerCapture(event.pointerId);
+  event.preventDefault(); event.stopPropagation();
+}
+function paperMoveDrag(event) {
+  const drag = UI.paperDrag;
+  if (!drag || (drag.pointerId !== undefined && event.pointerId !== drag.pointerId)) return;
+  const block = paperEnsureLayout(UI.exam).pages[drag.pageIndex]?.blocks[drag.blockIndex];
+  if (!block || !drag.width || !drag.height) return;
+  block.x = paperClamp(drag.x + (drag.startX - event.clientX) / drag.width * 100, 0, 100 - block.width, drag.x);
+  block.y = paperClamp(drag.y + (event.clientY - drag.startY) / drag.height * 100, 0, 98, drag.y);
+  paperApplyBlockStyle(drag.pageIndex, drag.blockIndex, block);
+}
+function paperStopDrag(event) {
+  if (!UI.paperDrag || (event && UI.paperDrag.pointerId !== undefined && event.pointerId !== UI.paperDrag.pointerId)) return;
+  UI.paperDrag = null; paperUpdateWarnings();
+}
+document.addEventListener('pointermove', paperMoveDrag);
+document.addEventListener('pointerup', paperStopDrag);
+document.addEventListener('pointercancel', paperStopDrag);
+function paperNudge(direction) {
+  const block = paperSelectedBlock(); if (!block || block.type === 'rule') return;
+  const step = 1.5;
+  if (direction === 'up') block.y -= step;
+  if (direction === 'down') block.y += step;
+  if (direction === 'left') block.x += step;
+  if (direction === 'right') block.x -= step;
+  block.x = paperClamp(block.x, 0, 100 - block.width, 6); block.y = paperClamp(block.y, 0, 98, 8);
+  paperApplyBlockStyle(UI.paperPage, UI.paperBlock, block); paperUpdateWarnings();
+}
+function paperAddBlock(type) {
+  const layout = paperEnsureLayout(UI.exam), page = layout.pages[UI.paperPage];
+  if (!page) return;
+  if (page.blocks.length >= 100) return toast('وصلت إلى الحد الأعلى للعناصر في الصفحة؛ أضف صفحة جديدة', 'bad');
+  const subject = getSubj(UI.exam.subj);
+  const defaults = {
+    title: { text: `${examLabel(UI.exam)}${subject ? ' — ' + subject.name : ''}`, fontSize: 20, bold: true, align: 'center', color: 'navy' },
+    text: { text: '', fontSize: 14, bold: false, align: 'right', color: 'ink' },
+    question: { text: 'اكتب نص السؤال هنا', fontSize: 15, bold: false, align: 'right', color: 'ink' },
+    metadata: { text: `${S.settings.school}\nالمادة: ${subject ? subject.name : ''}    الصف: ${UI.exam.cls || ''}\nالوقت: ${UI.exam.time || ''}    العام الدراسي: ${S.settings.year}`, fontSize: 12, bold: true, align: 'center', color: 'navy' },
+    rule: { text: '', fontSize: 1, bold: false, align: 'right', color: 'ink' }
+  }[type];
+  if (!defaults) return;
+  const block = paperNormalizeBlock({ type, ...defaults, x: 6, y: Math.min(84, 8 + page.blocks.length * 7), width: 84 });
+  page.blocks.push(block); UI.paperBlock = page.blocks.length - 1;
+  render();
+  const input = $(`paper-block-${UI.paperPage}-${UI.paperBlock}`)?.querySelector('textarea');
+  if (input && type !== 'rule') input.focus();
+}
+function paperAddPage() {
+  const layout = paperEnsureLayout(UI.exam);
+  if (layout.pages.length >= 40) return toast('الحد الأقصى للورقة 40 صفحة', 'bad');
+  layout.pages.push({ blocks: [] }); UI.paperPage = layout.pages.length - 1; UI.paperBlock = -1; render();
+  $('paper-page-' + UI.paperPage)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function paperDeletePage(index) {
+  const layout = paperEnsureLayout(UI.exam), page = layout.pages[index];
+  if (!page || layout.pages.length <= 1) return toast('يجب أن تبقى صفحة واحدة على الأقل', 'bad');
+  if (page.blocks.length && !confirm('حذف الصفحة وكل ما كُتب فيها؟')) return;
+  layout.pages.splice(index, 1); UI.paperPage = Math.min(index, layout.pages.length - 1); UI.paperBlock = -1; render();
+}
+function paperMoveSelectedPage(value) {
+  const layout = paperEnsureLayout(UI.exam), targetIndex = Math.trunc(Number(value));
+  const source = layout.pages[UI.paperPage], target = layout.pages[targetIndex];
+  if (!source || !target || targetIndex === UI.paperPage || UI.paperBlock < 0) return;
+  const [block] = source.blocks.splice(UI.paperBlock, 1); target.blocks.push(block);
+  UI.paperPage = targetIndex; UI.paperBlock = target.blocks.length - 1; render();
+  $('paper-page-' + targetIndex)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function paperDeleteSelected() {
+  const layout = paperEnsureLayout(UI.exam), page = layout.pages[UI.paperPage], block = page && page.blocks[UI.paperBlock];
+  if (!block) return;
+  if (String(block.text || '').trim() && !confirm('حذف هذا العنصر من الورقة؟')) return;
+  page.blocks.splice(UI.paperBlock, 1); UI.paperBlock = -1; render();
+}
+function paperSetOrientation(value) {
+  if (!['portrait','landscape'].includes(value)) return;
+  paperEnsureLayout(UI.exam).orientation = value; render();
+}
+function paperSetBorder(value) { paperEnsureLayout(UI.exam).border = !!value; render(); }
+function paperUpdateWarnings() {
+  const warning = $('paperOverflow');
+  if (!warning || !UI.exam || UI.exam.editorMode !== 'document') return;
+  const pages = paperOverflowPages(paperEnsureLayout(UI.exam));
+  warning.textContent = pages.length ? `قد تتجاوز عناصر حدود الصفحة ${pages.map(page => page.index + 1).join('، ')}. انقلها إلى صفحة أخرى أو صغّر النص قبل المعاينة.` : '';
+  warning.classList.toggle('hidden', !pages.length);
+}
+function paperPrintBlockHTML(block) {
+  const b = paperNormalizeBlock(block), color = PAPER_COLORS[b.color].value;
+  const style = `right:${b.x}%;top:${b.y}%;width:${b.width}%;font-size:${b.fontSize}pt;color:${color};text-align:${b.align};font-weight:${b.bold ? 800 : 400};font-style:${b.italic ? 'italic' : 'normal'};text-decoration:${b.underline ? 'underline' : 'none'}`;
+  return b.type === 'rule' ? `<div class="paper-print-block paper-print-rule" style="${style}"></div>` : `<div class="paper-print-block" style="${style}">${esc(b.text)}</div>`;
+}
+function paperPrintPageHTML(page, layout) {
+  const sheet = layout.orientation === 'landscape' ? 'sheet' : 'sheet portrait';
+  return `<div class="${sheet}"><div class="paper-print-page${layout.border ? ' has-border' : ''}${layout.orientation === 'landscape' ? ' landscape' : ''}">${page.blocks.map(paperPrintBlockHTML).join('')}</div></div>`;
+}
+function paperAnswerPages(exam) {
+  const questions = Array.isArray(exam.qs) ? exam.qs : [], subject = getSubj(exam.subj);
+  const entries = [
+    { type: 'title', text: 'نموذج الإجابة', fontSize: 18, bold: true, align: 'center', color: 'navy' },
+    { type: 'metadata', text: `${examLabel(exam)}${subject ? ' — ' + subject.name : ''}\nالصف: ${exam.cls || ''}    العام الدراسي: ${S.settings.year}`, fontSize: 12, bold: true, align: 'center', color: 'navy' }
+  ];
+  let found = false;
+  questions.forEach((question, index) => {
+    const answers = [];
+    if (question.answer) answers.push('الإجابة: ' + question.answer);
+    (Array.isArray(question.branches) ? question.branches : []).forEach((branch, branchIndex) => {
+      if (branch && String(branch.answer || '').trim()) answers.push(`${'أبجدهوز'[branchIndex] || branchIndex + 1}- ${branch.answer}`);
+    });
+    if (answers.length) { found = true; entries.push({ type: 'text', text: `س${index + 1}/ ${answers.join('\n')}`, fontSize: 13, bold: false, align: 'right', color: 'ink' }); }
+  });
+  if (!found) entries.push({ type: 'text', text: 'لم تُكتب إجابات نموذجية لهذا الدفتر.', fontSize: 13, align: 'center' });
+  return paperFlowPages(entries);
+}
+function paperDocumentHTML(exam, withAnswers) {
+  const layout = paperEnsureLayout(exam);
+  let html = layout.pages.map(page => paperPrintPageHTML(page, layout)).join('');
+  if (withAnswers && Array.isArray(exam.qs) && exam.qs.length) {
+    html += paperAnswerPages(exam).map(page => paperPrintPageHTML(page, layout)).join('');
+  }
+  return html;
+}
+function examEditorHTML() {
+  const e = UI.exam;
+  if (e.editorMode === 'document') return paperDocumentEditorHTML(e);
+  const total = examTotal(e);
+  const qHTML = (q, i) => {
+    const branches = Array.isArray(q.branches) ? q.branches.filter(Boolean) : [];
+    return `<article class="exam-question">
+    <div class="exam-question-head">
+      <span class="exam-question-number">${i + 1}</span><div class="exam-question-title"><b>السؤال ${Q_ORD[i] || i + 1}</b><small>${branches.length ? `${branches.length} فروع` : 'سؤال واحد'}</small></div>
+      <div class="exam-question-controls">
+        <div class="f"><label for="qType${i}">نوع السؤال</label><select class="in" id="qType${i}" onchange="qSet(${i},'type',this.value,true)">${opts(Object.entries(Q_TYPES), q.type)}</select></div>
+        <div class="f" style="flex:0 0 96px"><label for="qMarks${i}">الدرجة</label><input class="in" id="qMarks${i}" type="number" min="0" max="100" step="0.5" inputmode="decimal" value="${q.marks}" onchange="qSet(${i},'marks',Math.max(0,+this.value||0),true)"></div>
+        <button class="btn sm" aria-label="تقديم السؤال" title="تقديم السؤال" onclick="qMove(${i},-1)" ${i === 0 ? 'disabled' : ''}>▲</button><button class="btn sm" aria-label="تأخير السؤال" title="تأخير السؤال" onclick="qMove(${i},1)" ${i === e.qs.length - 1 ? 'disabled' : ''}>▼</button>
+        <button class="btn sm r" aria-label="حذف السؤال" onclick="qDel(${i})">${ic('trash')}</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top:.5rem"><div class="f" style="flex:3 1 240px"><label for="qTopic${i}">موضوع اختياري للمساعد</label><input class="in" id="qTopic${i}" placeholder="مثال: الجملة الاسمية" value="${esc(q.topic)}" onchange="qSet(${i},'topic',this.value)"></div>
+      <button class="btn y" id="ai${i}" onclick="aiQuestion(${i})">${ic('magic')} اقتراح سؤال</button></div>
+    <div class="f" style="margin-top:.55rem"><label for="qText${i}">السؤال الرئيسي <small>(اختياري عند كتابة الفروع)</small></label><textarea class="in" id="qText${i}" placeholder="مثال: أجب عن الفروع الآتية:" onchange="qSet(${i},'text',this.value)">${esc(q.text)}</textarea></div>
+    ${branches.length ? `<div class="exam-branches-editor"><b>فروع السؤال — توزّع الدرجات بينها تلقائيًا</b>
+      ${branches.map((branch, j) => `<div class="exam-branch">
+        <span class="exam-branch-label">${'أبجدهوز'[j] || j + 1}</span>
+        <div><textarea class="in" aria-label="نص الفرع ${j + 1}" placeholder="اكتب المطلوب في هذا الفرع" onchange="UI.exam.qs[${i}].branches[${j}].text=this.value">${esc(branch.text || '')}</textarea>
+          <details class="entry-optional"><summary>الإجابة النموذجية لهذا الفرع (اختياري)</summary><textarea class="in" style="margin-top:.4rem;min-height:54px" placeholder="اكتب الإجابة المقترحة" onchange="UI.exam.qs[${i}].branches[${j}].answer=this.value">${esc(branch.answer || '')}</textarea></details></div>
+        <button class="btn r exam-branch-remove" aria-label="حذف الفرع ${j + 1}" title="حذف الفرع" onclick="qRemoveBranch(${i},${j})">${ic('trash')}</button>
+      </div>`).join('')}</div>` : ''}
+    <div class="btns"><button class="btn" onclick="qAddBranch(${i})">${ic('plus')} إضافة فرع لهذا السؤال</button></div>
     ${q.type === 'mcq' ? `<div class="row">${['أ', 'ب', 'ج', 'د'].map((L, k) => `<div class="f"><label>${L})</label><input class="in" value="${esc(q.options[k])}" onchange="UI.exam.qs[${i}].options[${k}]=this.value"></div>`).join('')}</div>` : ''}
     ${q.type === 'match' ? `<div class="row"><div class="f"><label>المجموعة الأولى</label>${q.a.map((v, k) => `<input class="in" style="margin-bottom:.3rem" placeholder="${k + 1}-" value="${esc(v)}" onchange="UI.exam.qs[${i}].a[${k}]=this.value">`).join('')}</div>
       <div class="f"><label>المجموعة الثانية</label>${q.b.map((v, k) => `<input class="in" style="margin-bottom:.3rem" placeholder="${'أبجد'[k]}-" value="${esc(v)}" onchange="UI.exam.qs[${i}].b[${k}]=this.value">`).join('')}</div></div>` : ''}
-    <div class="f" style="margin-top:.5rem"><label>الإجابة النموذجية</label>
+    ${!branches.length ? `<div class="f" style="margin-top:.5rem"><label>الإجابة النموذجية</label>
       ${q.type === 'tf' ? `<div class="btns" style="margin:.2rem 0"><button class="btn sm ${q.answer === 'صح' ? 'g' : ''}" onclick="qSet(${i},'answer','صح',true)">صح</button><button class="btn sm ${q.answer === 'خطأ' ? 'r' : ''}" onclick="qSet(${i},'answer','خطأ',true)">خطأ</button></div>` : ''}
-      <textarea class="in" style="min-height:56px;background:#f4faf4" onchange="qSet(${i},'answer',this.value)">${esc(q.answer)}</textarea></div>
-  </div>`;
-  return `<div class="card"><h2>${e.isNew ? 'دفتر أسئلة جديد' : 'تعديل دفتر الأسئلة'}</h2>
+      <textarea class="in" style="min-height:56px" onchange="qSet(${i},'answer',this.value)">${esc(q.answer)}</textarea></div>` : ''}
+  </article>`;
+  };
+  return `<div class="card"><div class="exam-studio-head"><div><h2>${e.isNew ? 'إنشاء امتحان' : 'تعديل الامتحان'}</h2><p>أضف الأسئلة واحدًا واحدًا، واطّلع على نموذج الطباعة قبل الحفظ.</p></div><div class="exam-summary"><span>${e.qs.length} سؤال</span><span>${total} درجة</span><button class="btn sm" type="button" onclick="examSetMode('document')">محرر الورقة الحر</button></div></div>
     <div class="row">
       <div class="f"><label>المادة</label><select class="in" onchange="UI.exam.subj=this.value">${opts(S.subjects.map(s => [s.id, s.name]), e.subj)}</select></div>
       <div class="f"><label>الصف</label><select class="in" onchange="UI.exam.cls=this.value">${opts(S.classes, e.cls)}</select></div>
@@ -1285,41 +2030,72 @@ function examEditorHTML() {
       ${e.kind === 'monthly' ? `<div class="f"><label>الشهر</label><select class="in" onchange="UI.exam.month=this.value">${opts(ACADEMIC_MONTHS, e.month)}</select></div>` : ''}
       <div class="f"><label>الوقت</label><select class="in" onchange="UI.exam.time=this.value">${opts(['نصف ساعة', 'ساعة واحدة', 'ساعة ونصف', 'ساعتان', 'ساعتان ونصف', 'ثلاث ساعات'], e.time)}</select></div>
     </div>
-    <div class="${total === 100 ? 'good' : 'warn'}">مجموع درجات الأسئلة = <b>${total}</b>${total === 100 ? '' : ' (يُفضّل أن يكون 100)'}</div>
+    <div class="${total === 100 ? 'good' : 'hint'}">المجموع الحالي <b>${total} درجة</b>${total === 100 ? ' — اكتمل المجموع من 100' : ' — يتحدّث تلقائيًا مع كل سؤال'}</div>
     <details class="hint"><summary style="cursor:pointer;font-weight:700">${ic('magic')} المساعد الذكي (Gemini) — اختياري</summary>
       <p style="margin:.4rem 0">اكتب موضوع السؤال ثم اضغط «توليد»، أو ارفع ملف الدرس (PDF/نص) ليُبنى عليه. يتطلب إنترنت ومفتاح API من الإعدادات.</p>
       <div class="btns"><label class="btn y">${ic('up')} رفع ملف الدرس<input type="file" class="hidden" accept=".pdf,.txt,.md" onchange="loadRef(this)"></label>
         <span id="refStatus" class="muted" style="align-self:center">${refName ? esc(refName) : ''}</span>
         <button class="btn b" id="aiAll" onclick="aiAll()">${ic('magic')} توليد كل الأسئلة</button></div></details>
     ${e.qs.map(qHTML).join('')}
-    <div class="btns"><button class="btn" onclick="UI.exam.qs.push(newQ());render()">${ic('plus')} إضافة سؤال</button></div>
-    <div class="btns">
-      <button class="btn g" onclick="saveExam()">${ic('check')} حفظ</button>
+    <div class="btns"><button class="btn" onclick="UI.exam.qs.push(newQ());render()">${ic('plus')} إضافة سؤال جديد</button></div>
+    <div class="btns exam-actions">
+      <button class="btn g" onclick="saveExam()">${ic('check')} حفظ الامتحان</button>
       <button class="btn p" onclick="previewExam(false)">${ic('print')} معاينة الأسئلة</button>
-      <button class="btn p" onclick="previewExam(true)">${ic('print')} معاينة مع الأجوبة</button>
+      <button class="btn p" onclick="previewExam(true)">${ic('check')} معاينة نموذج الإجابة</button>
       <button class="btn" onclick="if(confirm('الخروج دون حفظ التغييرات؟')){UI.exam=null;render()}">رجوع</button>
     </div></div>`;
 }
 function qSet(i, k, v, rerender) { UI.exam.qs[i][k] = v; if (rerender) render(); }
+function qAddBranch(i) {
+  const q = UI.exam.qs[i]; q.branches = Array.isArray(q.branches) ? q.branches : [];
+  if (q.branches.length >= 12) return toast('الحد الأقصى 12 فرعًا للسؤال الواحد', 'bad');
+  q.branches.push({ id: uid(), text: '', answer: '' }); render();
+}
+function qRemoveBranch(i, j) {
+  const branch = UI.exam.qs[i]?.branches?.[j];
+  if (!branch) return;
+  if (String(branch.text || '').trim() && !confirm('حذف هذا الفرع؟ لن يُحذف من النسخة المحفوظة حتى تحفظ التعديلات.')) return;
+  UI.exam.qs[i].branches.splice(j, 1); render();
+}
 function qMove(i, d) { const a = UI.exam.qs; [a[i], a[i + d]] = [a[i + d], a[i]]; render(); }
 function qDel(i) { if (UI.exam.qs.length > 1 && confirm('حذف السؤال؟')) { UI.exam.qs.splice(i, 1); render(); } }
 async function saveExam() {
-  const e = UI.exam; const empty = e.qs.findIndex(q => !q.text.trim());
-  if (empty >= 0) return toast(`اكتب نص السؤال ${Q_ORD[empty] || empty + 1}`, 'bad');
-  delete e.isNew; e.updated = new Date().toISOString();
-  const i = S.exams.findIndex(x => x.id === e.id); if (i >= 0) S.exams[i] = clone(e); else S.exams.push(clone(e));
-  await dbPut('exams', clone(e)); UI.exam = null; render(); toast('تم حفظ دفتر الأسئلة');
+  const e = UI.exam;
+  if (e.editorMode === 'document') {
+    const layout = paperEnsureLayout(e);
+    if (!paperHasText(layout)) return toast('أضف نصًا واحدًا على الأقل قبل حفظ الورقة', 'bad');
+    if (layout.pages.length > 40 || layout.pages.some(page => page.blocks.length > 100)) return toast('الحد الأعلى هو 40 صفحة و100 عنصر في الصفحة', 'bad');
+  } else {
+    if (!Array.isArray(e.qs)) e.qs = [];
+    if (!e.qs.length) return toast('أضف سؤالاً واحدًا على الأقل', 'bad');
+    for (let i = 0; i < e.qs.length; i++) {
+      const q = e.qs[i], branches = Array.isArray(q.branches) ? q.branches.filter(Boolean) : [];
+      if (branches.length && branches.some(branch => !String(branch.text || '').trim())) return toast(`أكمل نصوص فروع السؤال ${Q_ORD[i] || i + 1} أو احذف الفرع الفارغ`, 'bad');
+      if (!String(q.text || '').trim() && !branches.length) return toast(`اكتب السؤال ${Q_ORD[i] || i + 1} أو أضف له فروعًا`, 'bad');
+      if (!Number.isFinite(+q.marks) || +q.marks < 0) return toast(`راجع درجة السؤال ${Q_ORD[i] || i + 1}`, 'bad');
+    }
+  }
+  const saved = clone(e); delete saved.isNew; saved.updated = new Date().toISOString();
+  try { await dbPut('exams', saved); }
+  catch (error) { console.error('تعذّر حفظ دفتر الأسئلة', error); return toast('تعذّر حفظ دفتر الأسئلة — بقيت تعديلاتك مفتوحة', 'bad'); }
+  const i = S.exams.findIndex(x => x.id === saved.id);
+  if (i >= 0) S.exams[i] = saved; else S.exams.push(saved);
+  UI.exam = null; render(); toast('تم حفظ دفتر الأسئلة');
 }
 async function deleteExam(id) { if (!confirm('حذف دفتر الأسئلة؟')) return; S.exams = S.exams.filter(e => e.id !== id); await dbDel('exams', id); render(); }
 function examPaperHTML(e, withAns) {
-  const subj = getSubj(e.subj) || { name: '' }, st = S.settings, total = sum(e.qs.map(q => q.marks));
+  if (e.editorMode === 'document') return paperDocumentHTML(e, withAns);
+  const subj = getSubj(e.subj) || { name: '' }, st = S.settings, total = examTotal(e);
   let h = `<div class="sheet portrait"><div class="exam-paper"><table class="exam-head"><tr>
     <td><div class="eh-school">${esc(st.school)}</div><div>الصف: ${esc(e.cls || '')}</div><div>العام الدراسي: ${esc(st.year)}</div></td>
     <td><div><b>المادة:</b> ${esc(subj.name)}</div><div><b>الوقت:</b> ${esc(e.time)}</div><div><b>الدرجة الكلية:</b> ${total}</div></td></tr></table>
     <div class="exam-title">${esc(examLabel(e))} في مادة ${esc(subj.name)}${withAns ? ' — (مع الإجابات النموذجية)' : ''}</div>
     <div class="exam-student"><span>الاسم: ........................................................</span><span>الصف والشعبة: ....................</span></div>`;
   e.qs.forEach((q, i) => {
-    h += `<div class="exam-q"><div class="qt"><span>س${i + 1}/ ${esc(Q_TYPES[q.type])}</span><span class="qm">(${q.marks} درجة)</span></div><div class="qx">${esc(q.text)}</div>`;
+    const branches = Array.isArray(q.branches) ? q.branches.filter(branch => branch && String(branch.text || '').trim()) : [];
+    h += `<div class="exam-q"><div class="qt"><span>س${i + 1}/ ${esc(Q_TYPES[q.type])}</span><span class="qm">(${q.marks} درجة)</span></div>`;
+    if (q.text) h += `<div class="qx">${esc(q.text)}</div>`;
+    if (branches.length) h += `<div class="exam-branches-print">${branches.map((branch, j) => `<div class="exam-branch-print"><strong>${'أبجدهوز'[j] || j + 1}-</strong><span>${esc(branch.text)}</span><span class="qm">(${branchMark(q, j)} درجة)</span>${withAns && branch.answer ? `<div class="ans"><b>الإجابة: </b>${esc(branch.answer)}</div>` : ''}</div>`).join('')}</div>`;
     if (q.type === 'mcq') h += `<div class="qo">${['أ', 'ب', 'ج', 'د'].map((L, k) => q.options[k] ? `<span>${L}) ${esc(q.options[k])}</span>` : '').join('')}</div>`;
     if (q.type === 'tf') h += `<div>(&nbsp;&nbsp;&nbsp;) صح &nbsp;&nbsp;&nbsp;&nbsp; (&nbsp;&nbsp;&nbsp;) خطأ</div>`;
     if (q.type === 'match' && q.a.some(Boolean)) h += `<table class="match"><tr><th>المجموعة الأولى</th><th>المجموعة الثانية</th></tr>${q.a.map((a, k) => (a || q.b[k]) ? `<tr><td>${k + 1}- ${esc(a)}</td><td>${'أبجدهو'[k] || k + 1}- ${esc(q.b[k] || '')}</td></tr>` : '').join('')}</table>`;
@@ -1329,9 +2105,45 @@ function examPaperHTML(e, withAns) {
   h += `<div class="wish">مع تمنياتنا لكم بالتوفيق والنجاح</div><div class="sig"><div>معلم المادة<br>${esc(st.teacher)}</div><div>مدير المدرسة<br>${esc(st.principal)}</div></div></div></div>`;
   return h;
 }
-function previewExam(withAns) { const e = UI.exam; showPrint(examLabel(e), examPaperHTML(e, withAns), { portrait: true, docxName: 'أسئلة_' + examLabel(e) }); }
-function printExam(id, withAns) { const e = S.exams.find(x => x.id === id); showPrint(examLabel(e), examPaperHTML(e, withAns), { portrait: true, docxName: 'أسئلة_' + examLabel(e) }); }
-function wordExam(id, withAns) { const e = S.exams.find(x => x.id === id), subj = getSubj(e.subj); saveFile(makeDOCXBlob(examLabel(e), examPaperHTML(e, withAns), { landscape: false }), `أسئلة_${examLabel(e)}_${subj ? subj.name : ''}.docx`); }
+function examXlsx(e, withAns) {
+  const rows = [
+    [{ v: 'السؤال', h: 1 }, { v: 'النوع', h: 1 }, { v: 'النص', h: 1 }, { v: 'الدرجة', h: 1 }, { v: 'الإجابة النموذجية', h: 1 }],
+    [{ v: S.settings.school }, { v: 'الصف: ' + e.cls }, { v: 'المادة: ' + ((getSubj(e.subj) || {}).name || '') }, { v: examLabel(e) }, { v: 'الوقت: ' + e.time }],
+    ['']
+  ];
+  e.qs.forEach((q, i) => {
+    rows.push([`السؤال ${i + 1}`, Q_TYPES[q.type] || '', q.text || '', +q.marks || 0, withAns ? q.answer || '' : '']);
+    (Array.isArray(q.branches) ? q.branches : []).filter(branch => branch && String(branch.text || '').trim()).forEach((branch, j) => rows.push([
+      `  ${'أبجدهوز'[j] || j + 1}`, '', branch.text, branchMark(q, j), withAns ? branch.answer || '' : ''
+    ]));
+    if (q.type === 'mcq') (q.options || []).filter(Boolean).forEach((option, j) => rows.push([`    ${'أبجد'[j] || j + 1}`, 'خيار', option, '', '']));
+    if (q.type === 'match') (q.a || []).forEach((item, j) => { if (item || (q.b || [])[j]) rows.push([`    ${j + 1}`, 'وصل', item || '', '', withAns ? (q.b || [])[j] || '' : '']); });
+  });
+  return makeXLSXBlob([{ name: 'الأسئلة', rows }]);
+}
+function previewExam(withAns) {
+  const e = UI.exam;
+  if (!e) return;
+  const isDocument = e.editorMode === 'document', layout = isDocument ? paperEnsureLayout(e) : null;
+  if (isDocument && !paperHasText(layout)) return toast('أضف نصًا واحدًا على الأقل قبل المعاينة', 'bad');
+  if (isDocument && paperOverflowPages(layout).length) return toast('بعض العناصر تتجاوز حدود الصفحة؛ انقلها إلى صفحة أخرى أو صغّر النص', 'bad');
+  showPrint(examLabel(e), examPaperHTML(e, withAns), {
+    portrait: !isDocument || layout.orientation === 'portrait',
+    docxName: `أسئلة_${examLabel(e)}`, xlsxName: `أسئلة_${examLabel(e)}`,
+    xlsx: isDocument ? false : () => examXlsx(e, withAns), docx: !isDocument, saveExam: true
+  });
+}
+function printExam(id, withAns) {
+  const e = S.exams.find(x => x.id === id);
+  if (!e) return toast('لم يُعثر على دفتر الأسئلة', 'bad');
+  const isDocument = e.editorMode === 'document', layout = isDocument ? paperEnsureLayout(e) : null;
+  if (isDocument && paperOverflowPages(layout).length) return toast('بعض العناصر تتجاوز حدود الصفحة؛ عدّل الورقة قبل المعاينة', 'bad');
+  showPrint(examLabel(e), examPaperHTML(e, withAns), {
+    portrait: !isDocument || layout.orientation === 'portrait',
+    docxName: `أسئلة_${examLabel(e)}`, xlsxName: `أسئلة_${examLabel(e)}`,
+    xlsx: isDocument ? false : () => examXlsx(e, withAns), docx: !isDocument
+  });
+}
 
 // ----- Gemini -----
 async function loadRef(input) {
@@ -1647,7 +2459,13 @@ function printTT(kind) {
   const sh = ttSheets(kind), names = { class: 'جداول الصفوف', teacher: 'جداول المعلمين', master: 'الجدول العام للمدرسة' };
   showPrint(names[kind], sh.map(s => s.html).join(''), { xlsx: () => xlsxFromHTML(sh), xlsxName: names[kind].replace(/ /g, '_') });
 }
-function exportTT() { saveFile(xlsxFromHTML([...ttSheets('class'), ...ttSheets('teacher').map(s => ({ ...s, name: 'م- ' + s.name }))]), 'الجدول_الأسبوعي.xlsx'); }
+function exportTT() {
+  const sheets = [...ttSheets('class'), ...ttSheets('teacher').map(s => ({ ...s, name: 'م- ' + s.name }))];
+  if (!sheets.length) return toast('أنشئ الجدول أولاً قبل التصدير', 'bad');
+  showPrint('الجدول الأسبوعي', sheets.map(s => s.html).join(''), {
+    xlsx: () => xlsxFromHTML(sheets), xlsxName: 'الجدول_الأسبوعي'
+  });
+}
 
 // ======================================================================
 //  توزيع القاعات
@@ -1821,7 +2639,14 @@ function makeCardsDOCX(size) {
   body += '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr></w:p>';
   return docxPackage(body, `<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="560" w:right="850" w:bottom="560" w:left="850" w:header="200" w:footer="200" w:gutter="0"/>`);
 }
-function exportSeat() { saveFile(xlsxFromHTML([...seatSheets('doors'), ...seatSheets('classes').map(s => ({ ...s, name: 'صف ' + s.name }))]), 'توزيع_القاعات.xlsx'); }
+function exportSeat() {
+  if (!S.seating.result) return toast('وزّع القاعات أولاً قبل التصدير', 'bad');
+  const sheets = [...seatSheets('doors'), ...seatSheets('classes').map(s => ({ ...s, name: 'صف ' + s.name }))];
+  if (!sheets.length) return toast('لا توجد قوائم قاعات للتصدير', 'bad');
+  showPrint('توزيع القاعات', sheets.map(s => s.html).join(''), {
+    xlsx: () => xlsxFromHTML(sheets), xlsxName: 'توزيع_القاعات'
+  });
+}
 
 // ======================================================================
 //  الغيابات — سجل حضور يومي بالتاريخين الميلادي والهجري
@@ -2584,7 +3409,7 @@ function rSettings() {
     <div class="btns"><button class="btn g" onclick="exportBackup()">${ic('down')} حفظ نسخة احتياطية</button>
       <label class="btn b">${ic('up')} استرجاع نسخة<input type="file" class="hidden" accept=".json" onchange="importBackup(this)"></label>
       <button class="btn r" onclick="resetAll()">${ic('trash')} حذف كل البيانات</button></div>
-    <p class="muted">الإصدار 2.8</p>
+    <p class="muted">الإصدار 2.8.10</p>
   </div>
   <div class="card"><h2>بداية عام دراسي جديد</h2>
     <div class="hint">لا تحذف هذه العملية أي بيانات: تُنسب درجات كل عام إلى عامها وتبقى محفوظة في الجهاز. استخدمها في بداية العام الدراسي لتفتح صفحة نظيفة للدرجات مع الاحتفاظ بأعوام سابقة.</div>
@@ -2687,13 +3512,33 @@ async function saveScheme() {
   getSubj(UI.schemeSubj).scheme = d; await saveMeta('subjects'); closeModal(); render(); toast('تم حفظ أعمدة المادة');
 }
 // النسخ الاحتياطي
-async function exportBackup() {
-  await flushSaves();
-  S.settings.lastBackup = new Date().toISOString();
-  await saveMeta('settings');
-  const data = { app: 'granada-school', version: 3, date: new Date().toISOString(), settings: S.settings, classes: S.classes, subjects: S.subjects, students: S.students, grades: [...S.grades.values()], exams: S.exams, timetable: S.timetable, seating: S.seating, absence: S.absence, attendance: [...S.att.values()] };
-  saveFile(new Blob([JSON.stringify(data)], { type: 'application/json' }), `نسخة_احتياطية_${new Date().toISOString().slice(0, 10)}.json`);
-  if (UI.tab === 'home') render();
+function backupSummaryText(data = null) {
+  const count = (key, current) => (data ? data[key] || [] : current).length;
+  return `الصفوف: ${count('classes', S.classes)} • الطلاب: ${count('students', S.students)} • الدرجات: ${count('grades', [...S.grades.values()])} • دفاتر الأسئلة: ${count('exams', S.exams)} • سجلات الحضور: ${count('attendance', [...S.att.values()])}`;
+}
+async function exportBackup({ preview = true } = {}) {
+  try {
+    await flushSaves();
+    const backupDate = new Date().toISOString();
+    if (preview && !confirm(`مراجعة النسخة الاحتياطية\nسيحتوي الملف على بيانات المدرسة، بما فيها أسماء الطلاب وأرقام الهواتف والدرجات والغياب. احفظه في مكان آمن.\n${backupSummaryText()}\nمتابعة التنزيل؟`)) return false;
+    const data = { app: 'granada-school', version: 3, date: backupDate, settings: { ...S.settings, lastBackup: backupDate }, classes: S.classes, subjects: S.subjects, students: S.students, grades: [...S.grades.values()], exams: S.exams, timetable: S.timetable, seating: S.seating, absence: S.absence, attendance: [...S.att.values()] };
+    const saved = await saveFile(new Blob([JSON.stringify(data)], { type: 'application/json' }), `نسخة_احتياطية_${backupDate.slice(0, 10)}.json`);
+    if (!saved) return false;
+    const previousBackup = S.settings.lastBackup;
+    S.settings.lastBackup = backupDate;
+    try { await saveMeta('settings'); }
+    catch (error) {
+      S.settings.lastBackup = previousBackup;
+      console.error('تم تنزيل النسخة لكن تعذّر حفظ تاريخها', error);
+      toast('تم تنزيل النسخة، لكن تعذّر تحديث تاريخها داخل النظام', 'bad');
+    }
+    if (UI.tab === 'home') render();
+    return true;
+  } catch (error) {
+    console.error('تعذّر إنشاء النسخة الاحتياطية', error);
+    toast('تعذّر تجهيز النسخة الاحتياطية', 'bad');
+    return false;
+  }
 }
 function validateBackup(d) {
   if (!d || typeof d !== 'object') throw new Error('ملف غير صالح');
@@ -2711,7 +3556,8 @@ async function importBackup(input) {
   try {
     const d = JSON.parse(await f.text());
     validateBackup(d);
-    if (!confirm('سيتم استبدال كل البيانات الحالية بمحتوى النسخة. متابعة؟')) return;
+    if (!confirm(`معاينة النسخة المراد استرجاعها\n${backupSummaryText(d)}\nسيتم حفظ نسخة من البيانات الحالية أولاً، ثم استبدالها بمحتوى هذا الملف. متابعة؟`)) return;
+    if (!await exportBackup({ preview: false })) return toast('لم يتم الاسترجاع لأن النسخة الحالية لم تُحفظ', 'bad');
     // كل عمليات الكتابة في معاملة واحدة على كل المتاجر: إما تُستبدل البيانات كاملة أو لا يتغيّر شيء (لا يوجد نصف استرجاع)
     const metaRecs = [{ k: 'settings', v: Object.assign(defSettings(), d.settings || {}) }];
     for (const k of ['classes', 'subjects']) metaRecs.push({ k, v: Array.isArray(d[k]) ? d[k] : [] });
@@ -2726,11 +3572,11 @@ async function importBackup(input) {
   } catch (e) { toast('تعذّر الاسترجاع: ' + e.message, 'bad'); }
 }
 async function resetAll() {
-  if (!confirm('حذف كل البيانات نهائياً؟')) return;
+  if (!confirm(`حذف كل البيانات نهائياً؟ ستُنزل نسخة احتياطية قبل الحذف.\n${backupSummaryText()}`)) return;
   if (prompt('للتأكيد اكتب: حذف') !== 'حذف') return;
-  // نأخذ نسخة احتياطية تلقائياً قبل الحذف حتى لا تُفقد البيانات بضغطة خاطئة
-  try { await exportBackup(); } catch (e) {}
-  await txAll(STORES, 'readwrite', t => STORES.forEach(s => t.objectStore(s).clear()));
+  if (!await exportBackup({ preview: false })) return toast('لم تُحذف البيانات لأن النسخة الاحتياطية لم تُحفظ', 'bad');
+  try { await txAll(STORES, 'readwrite', t => STORES.forEach(s => t.objectStore(s).clear())); }
+  catch (error) { console.error('تعذّر حذف بيانات المدرسة', error); return toast('تعذّر الحذف — بقيت بيانات المدرسة كما هي', 'bad'); }
   await loadAll(); render(); toast('تم الحذف');
 }
 // ============ بداية عام دراسي جديد ============
@@ -2747,13 +3593,13 @@ function newYearWizard() {
      <div class="f" style="margin-top:.6rem"><label>العام الدراسي الجديد</label><input class="in" id="nyYear" value="${esc(nxt)}" placeholder="مثال: 2027-2028"></div>
      <label class="chip" style="margin:.5rem 0 0"><input type="checkbox" id="nyTt" checked> إعادة توليد الجدول الأسبوعي</label>
      <label class="chip" style="margin:.4rem 0 0"><input type="checkbox" id="nySeat" checked> إعادة توزيع قاعات الامتحان</label>
-     <div class="warn" style="margin-top:.6rem">سيتم تنزيل نسخة احتياطية تلقائياً قبل المتابعة.</div>`,
+     <div class="warn" style="margin-top:.6rem">سيتم تنزيل نسخة احتياطية تلقائياً قبل المتابعة: ${backupSummaryText()}.</div>`,
     `<button class="btn g" onclick="newYearRun()">${ic('check')} ابدأ العام الجديد</button><button class="btn" onclick="closeModal()">إلغاء</button>`);
 }
 async function newYearRun() {
   const y = $('nyYear').value.trim(); if (!y) return toast('اكتب العام الدراسي', 'bad');
   const reTt = $('nyTt').checked, reSeat = $('nySeat').checked;
-  try { await exportBackup(); } catch (e) {}
+  if (!await exportBackup({ preview: false })) return toast('لم يبدأ العام الجديد لأن النسخة الاحتياطية لم تُحفظ', 'bad');
   S.settings.year = y;
   if (reTt) { S.timetable.result = null; S.timetable.stale = false; }
   if (reSeat) { S.seating.result = null; }
@@ -2783,8 +3629,9 @@ function showPrint(title, html, o = {}) {
   const bar = [`<button class="btn r" onclick="closePrint()">${ic('back')} رجوع</button>`,
     `<button class="btn g" onclick="doPrint()">${ic('print')} طباعة / PDF</button>`];
   window._pv = { title, o };
-  bar.push(`<button class="btn" onclick="pvExcel()">${ic('xls')} Excel</button>`);
-  bar.push(`<button class="btn y" onclick="pvWord()">${ic('doc')} Word</button>`);
+  if (o.saveExam) bar.push(`<button class="btn y pv-primary" onclick="saveExamFromPreview()">${ic('check')} حفظ بعد المعاينة</button>`);
+  if (o.xlsx !== false) bar.push(`<button class="btn" onclick="pvExcel()">${ic('xls')} Excel</button>`);
+  if (o.docx !== false) bar.push(`<button class="btn y" onclick="pvWord()">${ic('doc')} Word</button>`);
   bar.push(`<span class="t">${esc(title)}</span>`);
   $('pvBar').innerHTML = bar.join('');
   $('printBody').innerHTML = html;
@@ -2792,6 +3639,11 @@ function showPrint(title, html, o = {}) {
   layoutSheets();
   const v = $('view'); window._pvY = v ? v.scrollTop : 0;
   try { history.pushState({ pv: 1 }, ''); window._pvPushed = true; } catch (e) {}
+}
+function saveExamFromPreview() {
+  if (!window._pv || !window._pv.o.saveExam) return toast('الحفظ غير متاح من هذه المعاينة', 'bad');
+  closePrint();
+  return saveExam();
 }
 // يضع كل ورقة في صندوق صفحة ثابت ويصغّرها حتى تتسع عرضاً وارتفاعاً (لا قص ولا صفحات زائدة)
 function layoutSheets() {
@@ -2840,13 +3692,17 @@ async function saveFile(blob, filename) {
   if (touchApple || navigator.standalone || matchMedia('(display-mode: standalone)').matches) {
     try {
       const f = new File([blob], filename, { type: blob.type || 'application/octet-stream' });
-      if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: filename }); return; }
-    } catch (e) { if (e && e.name === 'AbortError') return; }
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: filename }); return true; }
+    } catch (error) {
+      if (error && error.name === 'AbortError') return false;
+      console.warn('تعذّرت المشاركة؛ ستتم محاولة تنزيل الملف مباشرة', error);
+    }
   }
   const url = URL.createObjectURL(blob), a = document.createElement('a');
   a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
   toast('تم تنزيل ' + filename);
+  return true;
 }
 // قراءة xlsx (يستعمل DecompressionStream المدمج في المتصفح) أو csv
 async function inflateRaw(u8) { const ds = new DecompressionStream('deflate-raw'); return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(ds)).arrayBuffer()); }
@@ -3189,9 +4045,11 @@ async function loadAll() {
   applyFont();
 }
 async function init() {
+  loadAppearance();
   try {
     await openDB(); await loadAll(); renderNav(); render(); bcPing();
     if (window._migrated) toast('تم نقل الطلاب والمواد ودفاتر الأسئلة من النسخة السابقة');
+    else if (appearanceLoadError) toast('تعذّرت قراءة تفضيلات المظهر؛ استُخدم المظهر الافتراضي', 'bad');
   } catch (e) { console.error(e); $('view').innerHTML = `<div class="card err">خطأ في التشغيل: ${esc(e.message)}</div>`; }
 }
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
@@ -3200,7 +4058,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       const w = reg.installing; if (!w) return;
       w.addEventListener('statechange', () => { if (w.state === 'activated' && navigator.serviceWorker.controller) toast('يوجد تحديث جديد — أغلق التطبيق وافتحه لتفعيله'); });
     });
-  }).catch(() => {});
+  }).catch(error => console.error('تعذّر تسجيل تحديثات التطبيق دون إنترنت', error));
 }
 window.addEventListener('resize', () => fixStickyHeads());
 init();
