@@ -39,10 +39,13 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
 .nav{position:relative;z-index:50;display:flex;gap:.35rem;overflow-x:auto;padding:.55rem .6rem;background:#fff;border-bottom:1px solid var(--line);scrollbar-width:none;box-shadow:0 2px 8px rgba(13,59,102,.06);flex:0 0 auto}
 .nav::-webkit-scrollbar{display:none}
 @media(min-width:900px){.nav{flex-wrap:wrap;justify-content:center}}
-.nav button{flex:0 0 auto;display:flex;align-items:center;gap:.35rem;border:1px solid transparent;background:#f1f5fa;color:#40506a;border-radius:14px;padding:.5rem .95rem;font-weight:700;font-size:.88rem;cursor:pointer;min-height:42px}
-.nav button.on{background:#e8f0fa;color:var(--pri);border-color:#d6e3f2}
+.nav button{position:relative;overflow:hidden;flex:0 0 auto;display:flex;align-items:center;gap:.35rem;border:1px solid transparent;background:#f1f5fa;color:#40506a;border-radius:14px;padding:.5rem .95rem;font-weight:700;font-size:.88rem;cursor:pointer;min-height:42px;transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+.nav button.on{background:#e8f0fa;color:var(--pri);border-color:#d6e3f2;animation:nav-select .22s ease-out}
+.nav button.on::after{position:absolute;content:'';inset:10px 0 10px auto;width:3px;border-radius:3px;background:var(--sec);animation:nav-marker .24s ease-out}
 .more-tabs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.6rem}
 .more-tabs-grid .btn{display:flex;align-items:center;justify-content:flex-start;gap:.45rem}
+@keyframes nav-select{from{transform:translateX(5px);opacity:.75}to{transform:translateX(0);opacity:1}}
+@keyframes nav-marker{from{transform:scaleY(.25);opacity:.3}to{transform:scaleY(1);opacity:1}}
 @media(max-width:640px){
   .nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;overflow:visible;padding:.45rem .7rem calc(.5rem + env(safe-area-inset-bottom));border:0;border-top:1px solid rgba(218,228,240,.9);background:rgba(255,255,255,.94);box-shadow:0 -8px 26px rgba(25,51,78,.09);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
   .nav button{min-width:0;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.18rem;padding:.3rem .1rem;border:1px solid transparent;border-radius:15px;background:transparent;color:#738196;font-size:.72rem;line-height:1.2;white-space:nowrap}
@@ -180,12 +183,28 @@ table.seat.mini{border-spacing:3px}
 table.seat.mini td{width:24px;height:20px;border-radius:4px;padding:0;font-size:.6rem}
 
 /* modal */
-.modal-bg{position:fixed;inset:0;background:rgba(13,30,55,.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem}
-.modal{background:#fff;border-radius:16px;width:100%;max-width:760px;max-height:92vh;max-height:88dvh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal-bg{position:fixed;inset:0;background:rgba(13,30,55,.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:modal-fade-in .2s ease both}
+.modal{background:#fff;border-radius:16px;width:100%;max-width:760px;max-height:92vh;max-height:88dvh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:modal-pop-in .24s cubic-bezier(.2,.8,.2,1) both}
 .modal-h{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.1rem;border-bottom:1px solid var(--line);color:var(--pri);font-size:1.05rem}
 .modal-b{padding:1rem 1.1rem;overflow:auto}
 .modal-f{padding:.7rem 1.1rem;border-top:1px solid var(--line);display:flex;gap:.5rem;justify-content:flex-start;flex-wrap:wrap}
 .x{border:none;background:#eef2f7;border-radius:8px;width:36px;height:36px;font-size:1.2rem;cursor:pointer}
+.settings-modal{align-items:stretch;justify-content:flex-start;padding:0;background:rgba(4,12,24,.56)}
+.settings-modal .modal{width:min(720px,94vw);height:100dvh;max-height:none;max-width:720px;border-radius:24px 0 0 24px;animation:drawer-slide-in .28s cubic-bezier(.2,.8,.2,1) both}
+.settings-modal .modal-h{position:sticky;top:0;z-index:1;min-height:68px;background:var(--card)}
+.settings-modal .modal-b{padding:.75rem;overscroll-behavior:contain}
+.settings-modal .modal-f{min-height:60px;background:var(--card)}
+.settings-section{margin:0 0 .55rem;padding:.25rem .75rem;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.settings-section>summary{display:flex;align-items:center;justify-content:space-between;gap:.7rem;min-height:52px;color:var(--heading);font-weight:800;cursor:pointer;list-style:none}
+.settings-section>summary::-webkit-details-marker{display:none}
+.settings-section>summary::after{content:'＋';display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:9px;background:var(--surface-soft);color:var(--sec);font-size:1rem}
+.settings-section[open]>summary::after{content:'−'}
+.settings-section-body{padding:.3rem 0 .5rem}
+.settings-section-body>.card{margin:0;padding:.6rem .25rem;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
+.settings-section-body>.card h2{display:none}
+@keyframes modal-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes modal-pop-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes drawer-slide-in{from{opacity:.5;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
 .band-box{border:1.5px solid var(--line);border-radius:12px;padding:.7rem;margin-bottom:.7rem;background:#fafcfe}
 .grp-box{border-right:3px solid var(--sec);padding:.5rem .6rem .3rem;margin:.5rem 0;background:#fff;border-radius:8px}
 .item-row{display:flex;gap:.4rem;margin-bottom:.35rem;align-items:center}
@@ -543,6 +562,10 @@ h3.sec{font-size:12pt;color:#0d3b66;margin:10px 0 4px;border-bottom:1.5px solid 
   .appearance-sound input{width:20px;height:20px;accent-color:var(--sec)}
   .view-enter{animation:view-enter .2s ease both}
   @keyframes view-enter{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+  .stats .stat{animation:stat-arrive .42s cubic-bezier(.2,.8,.2,1) both}
+  .stats .stat:nth-child(2){animation-delay:.06s}
+  .stats .stat:nth-child(3){animation-delay:.12s}
+  @keyframes stat-arrive{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
   .exam-studio-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1.1rem;border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,var(--hero-start),var(--hero-end));margin-bottom:.8rem}
   .exam-studio-head h2{color:var(--heading);font-size:1.2rem}
   .exam-studio-head p{color:var(--muted);font-size:.83rem}
@@ -700,6 +723,7 @@ h3.sec{font-size:12pt;color:#0d3b66;margin:10px 0 4px;border-bottom:1.5px solid 
     .action-icon{width:34px;height:34px}
     .home-action strong{font-size:.79rem}
   }
+  @media(max-width:799px){.nav button.on::after{display:none}}
   body[data-theme="ocean"] .nav{background:#0d1828;border-color:var(--line)}
   body[data-theme="ocean"] .nav button{background:transparent;color:var(--muted)}
   body[data-theme="ocean"] .nav button.on{background:#1b304a;color:#fff;border-color:#29415e}
@@ -757,8 +781,8 @@ h3.sec{font-size:12pt;color:#0d3b66;margin:10px 0 4px;border-bottom:1.5px solid 
 </div>
 
 <div class="modal-bg hidden" id="modal">
-  <div class="modal">
-    <div class="modal-h"><strong id="mTitle"></strong><button class="x" onclick="closeModal()">×</button></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1">
+    <div class="modal-h"><strong id="mTitle"></strong><button class="x" aria-label="إغلاق" onclick="closeModal()">×</button></div>
     <div class="modal-b" id="mBody"></div>
     <div class="modal-f" id="mFoot"></div>
   </div>
@@ -945,7 +969,7 @@ function txAll(stores, mode, fn) {
 
 // ============ الحالة ============
 const S = { settings: null, classes: [], subjects: [], students: [], grades: new Map(), exams: [], timetable: null, seating: null, absence: null, att: new Map() };
-const UI = { tab: 'home', stuClass: '', stuSearch: '', studentToolsOpen: false, mSubj: '', mClass: '', mMonth: '', dir: 'h', ySubj: '', yClass: '',
+const UI = { tab: 'home', settingsOpen: false, stuClass: '', stuSearch: '', studentToolsOpen: false, mSubj: '', mClass: '', mMonth: '', dir: 'h', ySubj: '', yClass: '',
   planClass: '', ttView: 'class', ttSel: '', ttPick: null, exam: null, paperPage: 0, paperBlock: -1, paperDrag: null, schemeDraft: null, schemeSubj: null,
   seatPreview: null, aView: 'day', aClass: '', aDate: '', aMonth: '', aStu: '', aFrom: '', aTo: '', aRepDate: '', aRepCls: '', aPCls: '', aPFrom: '', aPTo: '', aPMin: 0,
   eView: 'month', eClass: '', eMonth: '', eSubj: '', eSort: 'rank', eStu: '' };
@@ -1058,10 +1082,15 @@ const TABS = [['home', 'الرئيسية', 'home'], ['students', 'الطلاب',
 const PRIMARY_TAB_IDS = new Set(['home', 'monthly', 'absence', 'exams']);
 function renderNav() {
   const moreIsActive = !PRIMARY_TAB_IDS.has(UI.tab) && UI.tab !== 'settings';
-  $('nav').innerHTML = `${TABS.map(([id, label, icon]) => `<button type="button" class="${UI.tab === id ? 'on' : ''}${PRIMARY_TAB_IDS.has(id) ? '' : ' nav-extra'}" onclick="go('${id}')" title="${label}" aria-label="${label}" aria-current="${UI.tab === id ? 'page' : 'false'}">${ic(icon)}<span>${label}</span></button>`).join('')}
-    <button type="button" class="nav-more${moreIsActive ? ' on' : ''}" onclick="openMoreTabs()" aria-label="المزيد" aria-haspopup="dialog" aria-current="${moreIsActive ? 'page' : 'false'}">${ic('more')}<span>المزيد</span></button>`;
+  const compactNav = matchMedia('(max-width:640px)').matches;
+  $('nav').innerHTML = `${TABS.map(([id, label, icon]) => {
+    const active = UI.tab === id;
+    const current = active && (!compactNav || PRIMARY_TAB_IDS.has(id));
+    return `<button type="button" class="${active ? 'on' : ''}${PRIMARY_TAB_IDS.has(id) ? '' : ' nav-extra'}" onclick="go('${id}')" title="${label}" aria-label="${label}" aria-current="${current ? 'page' : 'false'}">${ic(icon)}<span>${label}</span></button>`;
+  }).join('')}
+    <button type="button" class="nav-more${moreIsActive ? ' on' : ''}" onclick="openMoreTabs()" aria-label="المزيد" aria-haspopup="dialog" aria-current="${moreIsActive && compactNav ? 'page' : 'false'}">${ic('more')}<span>المزيد</span></button>`;
   const settings = $('settingsShortcut');
-  if (settings) { settings.classList.toggle('on', UI.tab === 'settings'); settings.setAttribute('aria-current', UI.tab === 'settings' ? 'page' : 'false'); }
+  if (settings) { settings.classList.toggle('on', UI.settingsOpen); settings.setAttribute('aria-expanded', UI.settingsOpen ? 'true' : 'false'); }
 }
 function openMoreTabs() {
   const items = TABS.filter(([id]) => !PRIMARY_TAB_IDS.has(id));
@@ -1069,19 +1098,24 @@ function openMoreTabs() {
     `<button class="btn ${UI.tab === id ? 'g' : ''}" onclick="closeModal();go('${id}')">${ic(icon)} ${label}</button>`).join('')}</div>`);
 }
 function go(tab) {
+  if (tab === 'settings') return openSettings();
   // دفتر الأسئلة المفتوح = تعديلات غير محفوظة؛ نمنع مغادرته بالخطأ
   if (UI.exam && tab !== 'exams') { if (!confirm('يوجد دفتر أسئلة مفتوح فيه تعديلات غير محفوظة. هل تريد المغادرة دون حفظه؟')) return; UI.exam = null; }
   flushSaves(); UI.tab = tab; renderNav(); render();
   const v = $('view'); if (v) { v.scrollTop = 0; v.classList.remove('view-enter'); void v.offsetWidth; v.classList.add('view-enter'); }
+  const active = $('nav').querySelector('[aria-current="page"]');
+  if (active) active.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest', inline: 'nearest' });
 }
 function render() {
   const st = S.settings;
   $('hSchool').textContent = st.school; $('hYear').textContent = 'العام الدراسي ' + st.year;
   const fn = { home: rHome, students: rStudents, monthly: rMonthly, yearly: rYearly, exams: rExams, timetable: rTimetable, seating: rSeating, absence: rAbsence, eval: rEval, settings: rSettings }[UI.tab];
   $('view').innerHTML = fn();
+  if (UI.settingsOpen && !$('modal').classList.contains('hidden')) $('mBody').innerHTML = settingsDrawerHTML();
   if (UI.tab === 'exams' && UI.exam && UI.exam.editorMode === 'document') { paperUpdateToolbar(); paperUpdateWarnings(); }
   if (UI.tab === 'exams' && UI.exam && UI.exam.editorMode === 'questions') fitExamLivePreview();
   const after = { monthly: afterMonthly, yearly: afterYearly }[UI.tab]; if (after) after();
+  if (UI.tab === 'home') animateHomeStats();
   fixStickyHeads();
 }
 function fixStickyHeads() {
@@ -1093,11 +1127,51 @@ function fixStickyHeads() {
 }
 
 // ============ النافذة المنبثقة ============
-function openModal(title, body, foot) {
+function openModal(title, body, foot, variant = 'standard') {
+  UI.settingsOpen = variant === 'settings';
   $('mTitle').textContent = title; $('mBody').innerHTML = body; $('mFoot').innerHTML = foot || '<button class="btn" onclick="closeModal()">إغلاق</button>';
+  $('modal').classList.toggle('settings-modal', UI.settingsOpen);
   $('modal').classList.remove('hidden');
+  renderNav();
+  requestAnimationFrame(() => $('modal').querySelector('.x')?.focus());
 }
-function closeModal() { pendingGradePaste = null; $('modal').classList.add('hidden'); }
+function settingsDrawerHTML() {
+  const previous = new Set([...$('mBody').querySelectorAll('[data-settings-section][open]')].map(section => section.dataset.settingsSection));
+  const template = document.createElement('template');
+  template.innerHTML = rSettings();
+  const cards = [...template.content.querySelectorAll('.card')];
+  cards.forEach((card, index) => {
+    const heading = card.querySelector(':scope > h2');
+    const details = document.createElement('details');
+    details.className = 'settings-section';
+    details.dataset.settingsSection = String(index);
+    details.open = previous.size ? previous.has(String(index)) : index === 0;
+    const summary = document.createElement('summary');
+    summary.textContent = heading ? heading.textContent : `إعداد ${index + 1}`;
+    const body = document.createElement('div');
+    body.className = 'settings-section-body';
+    [...card.childNodes].forEach(node => { if (node !== heading) body.appendChild(node); });
+    details.append(summary, body);
+    card.replaceChildren(details);
+  });
+  return template.innerHTML;
+}
+function openSettings() {
+  openModal('الإعدادات', settingsDrawerHTML(), '<button class="btn" onclick="closeModal()">إغلاق</button>', 'settings');
+}
+function closeModal() {
+  pendingGradePaste = null;
+  const returnToSettings = UI.settingsOpen;
+  UI.settingsOpen = false;
+  $('modal').classList.add('hidden');
+  $('modal').classList.remove('settings-modal');
+  renderNav();
+  if (returnToSettings) $('settingsShortcut').focus();
+}
+$('modal').addEventListener('click', event => { if (event.target === $('modal')) closeModal(); });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !$('modal').classList.contains('hidden')) closeModal();
+});
 
 // ======================================================================
 //  الرئيسية
@@ -1121,9 +1195,9 @@ function rHome() {
     </div><span class="welcome-mark" aria-hidden="true">${ic('book')}</span>
   </section>
   <div class="stats">
-    <div class="stat"><span class="metric-icon">${ic('grid')}</span><b>${S.classes.length}</b><span>الصفوف</span></div>
-    <div class="stat"><span class="metric-icon">${ic('users')}</span><b>${S.students.length}</b><span>الطلاب</span></div>
-    <div class="stat"><span class="metric-icon">${ic('book')}</span><b>${S.subjects.length}</b><span>المواد</span></div>
+    <div class="stat"><span class="metric-icon">${ic('grid')}</span><b data-counter="${S.classes.length}">0</b><span>الصفوف</span></div>
+    <div class="stat"><span class="metric-icon">${ic('users')}</span><b data-counter="${S.students.length}">0</b><span>الطلاب</span></div>
+    <div class="stat"><span class="metric-icon">${ic('book')}</span><b data-counter="${S.subjects.length}">0</b><span>المواد</span></div>
   </div>
   ${backupNoticeHTML()}
   ${homeAttHTML()}
@@ -1141,6 +1215,23 @@ function rHome() {
       : '<p class="muted">لا توجد صفوف بعد — أضفها من الإعدادات.</p>'}
   </div></section>
   </div>`;
+}
+function animateHomeStats() {
+  const counters = [...document.querySelectorAll('#view [data-counter]')];
+  if (!counters.length) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  counters.forEach(counter => {
+    const target = Math.max(0, Number(counter.dataset.counter) || 0);
+    if (reduced || target === 0) { counter.textContent = target.toLocaleString('ar-IQ'); return; }
+    const started = performance.now(), duration = 620;
+    const frame = now => {
+      if (!counter.isConnected) return;
+      const progress = Math.min(1, (now - started) / duration), eased = 1 - (1 - progress) ** 3;
+      counter.textContent = Math.round(target * eased).toLocaleString('ar-IQ');
+      if (progress < 1) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  });
 }
 
 // ======================================================================
@@ -3624,7 +3715,7 @@ function rSettings() {
     <div class="btns"><button class="btn g" onclick="exportBackup()">${ic('down')} حفظ نسخة احتياطية</button>
       <label class="btn b">${ic('up')} استرجاع نسخة<input type="file" class="hidden" accept=".json" onchange="importBackup(this)"></label>
       <button class="btn r" onclick="resetAll()">${ic('trash')} حذف كل البيانات</button></div>
-    <p class="muted">الإصدار 2.8.12</p>
+    <p class="muted">الإصدار 2.8.13</p>
   </div>
   <div class="card"><h2>بداية عام دراسي جديد</h2>
     <div class="hint">لا تحذف هذه العملية أي بيانات: تُنسب درجات كل عام إلى عامها وتبقى محفوظة في الجهاز. استخدمها في بداية العام الدراسي لتفتح صفحة نظيفة للدرجات مع الاحتفاظ بأعوام سابقة.</div>
